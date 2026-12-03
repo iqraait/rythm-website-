@@ -1,0 +1,276 @@
+{
+  "brand": {
+    "name": "RYTM",
+    "subtitle": "Health Foundation",
+    "logoUrl": "",
+    "navLinks": [
+      { "label": "About Rythm", "href": "#about" },
+      { "label": "Our Programmes", "href": "#programmes" },
+      { "label": "Team", "href": "#team" },
+      { "label": "Sharing Learning", "href": "#milestones" },
+      { "label": "Access to Support", "href": "#services" }
+    ]
+  },
+  "hero": {
+    "slides": [
+      {
+        "id": "slide-1",
+        "image": "assets/hero-1.jpg",
+        "alt": "Community healthcare workers speaking warmly with a family outdoors surrounded by natural green foliage",
+        "headlineStart": "Transforming",
+        "headlineAccent": "Lives through Rythm",
+        "subtitle": "Rytm: Where Compassion Meets Action for Integrated Care & Anti-Gravity Wellness!"
+      },
+      {
+        "id": "slide-2",
+        "image": "assets/hero-3.jpg",
+        "alt": "Outreach mental health professionals walking along a green tree-lined neighbourhood pathway",
+        "headlineStart": "Care That Reaches",
+        "headlineAccent": "Every Doorstep",
+        "subtitle": "Delivering rights-based community mental health services across outpatient clinics, homes, and campuses."
+      },
+      {
+        "id": "slide-3",
+        "image": "assets/hero-2.jpg",
+        "alt": "Supportive outdoor community mental wellness gathering beneath lush green trees",
+        "headlineStart": "Building Resilient",
+        "headlineAccent": "Communities Together",
+        "subtitle": "An initiative of IQRAA International Hospital and Research Centre grounded in dignity, autonomy, and inclusion."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "The Programme",
+    "title": "About Rythm",
+    "description": "Rythm is a comprehensive mental health programme initiated by IQRAA International Hospital and Research Centre. It brings together community mental health, campus mental health, liaison psychiatry and orphanage mental health programmes to support vulnerable populations."
+  },
+  "community": {
+    "eyebrow": "Care Closer to Community",
+    "title": "Rythm Community Mental Health Program",
+    "description": "The programme aims to deliver quality mental health services at community level through outpatient units, home visits, community volunteer participation and telehealth services. Its rights-based approach values autonomy, confidentiality and the active participation of people and their families in recovery.",
+    "accordionTitle": "More about the approach",
+    "accordionBody": "Guided by community psychiatry principles, multidisciplinary teams partner with local volunteers, primary caregivers, and families to reduce barriers to care. Services integrate structured home follow-ups, confidential tele-consultations, psychosocial rehabilitation, and dignity-centered recovery plans tailored to each individual's social context.",
+    "image": "assets/community-outreach.jpg",
+    "imageAlt": "Community healthcare worker conducting a warm, supportive home visit on a sunlit veranda"
+  },
+  "services": {
+    "heading": "Services (What We Do)",
+    "items": [
+      {
+        "id": "srv-1",
+        "title": "Connected Support",
+        "description": "What we provide",
+        "icon": "heart-care",
+        "customIconUrl": "",
+        "link": "#programmes"
+      },
+      {
+        "id": "srv-2",
+        "title": "Across Settings",
+        "description": "Programmes and integrated care",
+        "icon": "globe",
+        "customIconUrl": "",
+        "link": "#across-settings"
+      },
+      {
+        "id": "srv-3",
+        "title": "Programme Milestones",
+        "description": "Achievements of the Rythm Project",
+        "icon": "award",
+        "customIconUrl": "",
+        "link": "#milestones"
+      },
+      {
+        "id": "srv-4",
+        "title": "Evidence and Learning",
+        "description": "Publications & Conferences",
+        "icon": "book",
+        "customIconUrl": "",
+        "link": "#milestones"
+      },
+      {
+        "id": "srv-5",
+        "title": "Sharing Learning",
+        "description": "Research & Publications",
+        "icon": "document",
+        "customIconUrl": "",
+        "link": "#milestones"
+      },
+      {
+        "id": "srv-6",
+        "title": "Access to Support",
+        "description": "Disability card and Disability pension documentation",
+        "icon": "id-card",
+        "customIconUrl": "",
+        "link": "#footer"
+      }
+    ]
+  },
+  "acrossSettings": {
+    "eyebrow": "Across Settings",
+    "title": "Programmes and integrated care",
+    "items": [
+      {
+        "id": "prog-1",
+        "title": "Campus mental health program",
+        "description": "Educational initiatives and interactive workshops for college students offer practical coping strategies, encourage open discussion and work to reduce stigma around seeking help. Psychiatrists, psychologists and social workers lead the workshops.",
+        "image": "assets/hero-2.jpg",
+        "linkText": "Read more",
+        "linkUrl": "#milestones"
+      },
+      {
+        "id": "prog-2",
+        "title": "Orphanage Mental Health Program",
+        "description": "Dedicated compassionate mental health care, emotional wellbeing support, regular psychiatric screenings, and caregiver guidance tailored for children and adolescents living in residential orphanages and care homes.",
+        "image": "assets/hero-3.jpg",
+        "linkText": "Read more",
+        "linkUrl": "#milestones"
+      },
+      {
+        "id": "prog-3",
+        "title": "Liaison psychiatry",
+        "description": "Psychiatric care within general medical settings connects physical and mental health care. In collaboration with medical professionals, it supports assessment, diagnosis and management of mental health conditions alongside physical-health challenges.",
+        "image": "assets/community-outreach.jpg",
+        "linkText": "Read more",
+        "linkUrl": "#milestones"
+      }
+    ]
+  },
+  "milestones": {
+    "eyebrow": "Programme Milestones",
+    "title": "Achievements of the Rythm Project",
+    "description": "Rythm regularly analyses its services and shares findings through research and publications. Its work includes expanding access to community care and contributing insights to the wider mental health community.",
+    "statsBackgroundImage": "assets/hero-1.jpg",
+    "cards": [
+      {
+        "id": "mile-1",
+        "title": "Conference",
+        "description": "A poster presented at a global scientific conference: \"Community Psychiatry Clinic's Impact on Dementia Care: Insight from the Rythm Community Mental Health Care Program\".",
+        "badge": "In press",
+        "linkText": "View Publication",
+        "linkUrl": "https://doi.org/10.13140/RG.2.2.28022.61762",
+        "image": "assets/hero-2.jpg"
+      },
+      {
+        "id": "mile-2",
+        "title": "Clinics growth",
+        "description": "Rythm operates 18 community psychiatry clinics across different geographical areas in Kerala and Tamil Nadu, providing comprehensive community-based mental health services, including counselling for patients and families, medication management, telemedicine, and psychosocial rehabilitation.",
+        "badge": "18 Clinics",
+        "linkText": "Explore Clinics",
+        "linkUrl": "#programmes",
+        "image": "assets/hero-1.jpg"
+      },
+      {
+        "id": "mile-3",
+        "title": "Home visits",
+        "description": "The programme conducted 630 home visits in collaboration with community organisations. Its clinics serve geographical areas including Kozhikode, Wayanad and Gudalur.",
+        "badge": "630+ Visits",
+        "linkText": "Community Reach",
+        "linkUrl": "#programmes",
+        "image": "assets/community-outreach.jpg"
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "18",
+        "label": "community mental health clinics in total"
+      },
+      {
+        "id": "stat-2",
+        "value": "630 +",
+        "label": "home visits conducted"
+      },
+      {
+        "id": "stat-3",
+        "value": "1018",
+        "label": "Total Beneficiaries"
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "Team Members",
+    "title": "Meet our Team",
+    "members": [
+      {
+        "id": "team-1",
+        "name": "Dr. Ashraf P. K.",
+        "role": "Programme Director & Senior Psychiatrist",
+        "photo": "assets/team-1.jpg"
+      },
+      {
+        "id": "team-2",
+        "name": "Dr. Fathima N.",
+        "role": "Lead Clinical Psychologist",
+        "photo": "assets/team-2.jpg"
+      },
+      {
+        "id": "team-3",
+        "name": "Dr. Arjun Menon",
+        "role": "Liaison & Campus Psychiatry Lead",
+        "photo": "assets/team-4.jpg"
+      },
+      {
+        "id": "team-4",
+        "name": "Ramees K.",
+        "role": "Psychiatric Social Worker",
+        "photo": "assets/team-5.jpg"
+      },
+      {
+        "id": "team-5",
+        "name": "Meera Nair",
+        "role": "Community Mental Health Coordinator",
+        "photo": "assets/team-3.jpg"
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Moments in Care",
+    "title": "Community Gallery",
+    "images": [
+      {
+        "id": "gal-1",
+        "src": "assets/hero-1.jpg",
+        "caption": "Community Veranda Consultation — Kozhikode"
+      },
+      {
+        "id": "gal-2",
+        "src": "assets/community-outreach.jpg",
+        "caption": "Home-Based Continuity of Care Visit"
+      },
+      {
+        "id": "gal-3",
+        "src": "assets/hero-3.jpg",
+        "caption": "Outreach Team Field Visits — Wayanad"
+      },
+      {
+        "id": "gal-4",
+        "src": "assets/hero-2.jpg",
+        "caption": "Outdoor Wellness & Family Support Circle"
+      },
+      {
+        "id": "gal-5",
+        "src": "assets/hero-1.jpg",
+        "caption": "Integrated Care & Family Participation"
+      },
+      {
+        "id": "gal-6",
+        "src": "assets/community-outreach.jpg",
+        "caption": "Rights-Based Psychosocial Follow-up"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "An initiative of IQRAA International Hospital and Research Centre dedicated to accessible, rights-based mental health care.",
+    "phone": "+91 495 237 9100",
+    "email": "care@rytmhealth.org",
+    "copyrightLeft": "© 2026 Rytm Health Foundation. All rights reserved.",
+    "copyrightRight": "IQRAA International Hospital & Research Centre",
+    "socials": [
+      { "name": "LinkedIn", "url": "https://linkedin.com" },
+      { "name": "Instagram", "url": "https://instagram.com" },
+      { "name": "Facebook", "url": "https://facebook.com" },
+      { "name": "YouTube", "url": "https://youtube.com" }
+    ]
+  }
+}

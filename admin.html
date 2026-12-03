@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS — Rytm Health Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <svg width="42" height="42" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="38" height="38" rx="8" fill="#0D3B26" />
+          <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#D9E5C3" />
+        </svg>
+        <div>
+          <h1>Rytm CMS</h1>
+          <p>Rytm Health Foundation Admin Portal</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="on">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" value="admin" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="Enter admin password" required autocomplete="current-password" />
+        </div>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit">Sign In to CMS</button>
+      </form>
+
+      <div class="login-footer">
+        <p class="login-hint">Default local credentials: <code>admin</code> / <code>rytm@2026</code></p>
+        <a href="/" class="back-link">← Back to Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div class="cms-shell" id="cms-shell" hidden>
+    <aside class="cms-sidebar">
+      <div class="sidebar-brand">
+        <svg width="34" height="34" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="38" height="38" rx="8" fill="#FFFFFF" />
+          <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#0D3B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#166534" />
+        </svg>
+        <div>
+          <strong>RYTM CMS</strong>
+          <span>Content Manager</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="CMS Sections">
+        <button type="button" class="side-tab is-active" data-tab="brand">Brand &amp; Header</button>
+        <button type="button" class="side-tab" data-tab="hero">Hero Banner</button>
+        <button type="button" class="side-tab" data-tab="about">About Section</button>
+        <button type="button" class="side-tab" data-tab="community">Care Closer to Community</button>
+        <button type="button" class="side-tab" data-tab="services">Services (What We Do)</button>
+        <button type="button" class="side-tab" data-tab="acrossSettings">Across Settings</button>
+        <button type="button" class="side-tab" data-tab="milestones">Programme Milestones</button>
+        <button type="button" class="side-tab" data-tab="team">Team Members</button>
+        <button type="button" class="side-tab" data-tab="gallery">Image Gallery</button>
+        <button type="button" class="side-tab" data-tab="footer">Footer &amp; Contact</button>
+        <button type="button" class="side-tab" data-tab="security">Admin Security</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-full">View Live Website ↗</a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="cms-main">
+      <header class="cms-topbar">
+        <div>
+          <h2 id="active-section-title">Brand &amp; Header</h2>
+          <p class="topbar-status" id="unsaved-status">All changes saved</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" id="reload-btn">Discard Unsaved</button>
+          <button type="button" class="btn btn-primary" id="save-btn">Save &amp; Publish</button>
+        </div>
+      </header>
+
+      <div class="cms-workspace" id="cms-workspace">
+        <!-- Active editor panel rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

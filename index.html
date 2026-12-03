@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rytm Health Foundation — Transforming Lives through Rythm</title>
+  <meta name="description" content="Rythm is a comprehensive mental health programme initiated by IQRAA International Hospital and Research Centre, bringing together community, campus, liaison, and orphanage mental health care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 1. HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Rytm Health Foundation Home" data-cms-brand-link>
+        <span class="brand-mark" data-cms-logo-slot>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="38" height="38" rx="8" fill="#0D3B26" />
+            <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#D9E5C3" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name" data-cms="brand.name">RYTM</span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle" data-cms="brand.subtitle">Health<br />Foundation</span>
+      </a>
+
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list" id="cms-nav-list">
+          <li><a href="#about" class="nav-link">About Rythm</a></li>
+          <li><a href="#programmes" class="nav-link">Our Programmes</a></li>
+          <li><a href="#team" class="nav-link">Team</a></li>
+          <li><a href="#milestones" class="nav-link">Sharing Learning</a></li>
+          <li><a href="#services" class="nav-link">Access to Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. FULL-BLEED HERO SCROLLING BANNER -->
+    <section class="hero" aria-label="Featured Highlights">
+      <div class="hero-carousel" data-hero-carousel>
+        <div class="hero-slides" id="cms-hero-slides">
+          <div class="hero-slide is-active" data-slide="0" aria-hidden="false">
+            <img
+              src="assets/hero-1.jpg"
+              alt="Community healthcare workers speaking warmly with a family outdoors surrounded by natural green foliage"
+              class="hero-image"
+            />
+          </div>
+          <div class="hero-slide" data-slide="1" aria-hidden="true">
+            <img
+              src="assets/hero-3.jpg"
+              alt="Outreach mental health professionals walking along a green tree-lined neighbourhood pathway"
+              class="hero-image"
+            />
+          </div>
+          <div class="hero-slide" data-slide="2" aria-hidden="true">
+            <img
+              src="assets/hero-2.jpg"
+              alt="Supportive outdoor community mental wellness gathering beneath lush green trees"
+              class="hero-image"
+            />
+          </div>
+        </div>
+
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-content-wrap">
+          <div class="container">
+            <div class="hero-copy is-visible" id="hero-copy">
+              <h1 class="hero-title" id="hero-title">
+                Transforming <span class="hero-accent">Lives through Rythm</span>
+              </h1>
+              <p class="hero-subtitle" id="hero-subtitle">
+                Rytm: Where Compassion Meets Action for Integrated Care &amp; Anti-Gravity Wellness!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="hero-arrow hero-arrow--prev" data-hero-prev aria-label="Previous slide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="hero-arrow hero-arrow--next" data-hero-next aria-label="Next slide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="hero-dots" id="cms-hero-dots" role="tablist" aria-label="Hero slide pagination">
+          <button type="button" class="hero-dot is-active" data-hero-dot="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" data-hero-dot="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" data-hero-dot="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION (Warm Cream #F8F6F0) -->
+    <section class="section section--cream about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-heading-col reveal" data-reveal="fade-up">
+          <p class="eyebrow" data-cms="about.eyebrow">The Programme</p>
+          <h2 class="section-title" data-cms="about.title">About Rythm</h2>
+        </div>
+        <div class="about-body-col reveal" data-reveal="fade-up" data-delay="120">
+          <p class="lead-body" data-cms="about.description">
+            Rythm is a comprehensive mental health programme initiated by IQRAA International Hospital and Research Centre. It brings together community mental health, campus mental health, liaison psychiatry and orphanage mental health programmes to support vulnerable populations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARE CLOSER TO COMMUNITY — OVERLAPPING EDITORIAL UI (Attachment 2) -->
+    <section class="section section--white community-section" id="programmes">
+      <div class="container">
+        <div class="community-overlap-stage">
+          <div class="community-photo-layer reveal" data-reveal="fade-right">
+            <figure class="community-figure">
+              <img
+                src="assets/community-outreach.jpg"
+                alt="Community healthcare worker conducting a warm, supportive home visit on a sunlit veranda"
+                class="community-photo"
+                id="cms-community-image"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="community-panel-layer reveal" data-reveal="fade-left" data-delay="120">
+            <div class="community-panel-inner">
+              <p class="eyebrow" data-cms="community.eyebrow">Care Closer to Community</p>
+              <h2 class="section-title" data-cms="community.title">Rythm Community Mental Health Program</h2>
+              <p class="body-copy" data-cms="community.description">
+                The programme aims to deliver quality mental health services at community level through outpatient units, home visits, community volunteer participation and telehealth services. Its rights-based approach values autonomy, confidentiality and the active participation of people and their families in recovery.
+              </p>
+
+              <div class="accordion" data-accordion>
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="approach-panel"
+                  id="approach-trigger"
+                >
+                  <span class="accordion-label" data-cms="community.accordionTitle">More about the approach</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19" class="icon-v"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </span>
+                </button>
+                <div
+                  class="accordion-panel"
+                  id="approach-panel"
+                  role="region"
+                  aria-labelledby="approach-trigger"
+                  hidden
+                >
+                  <div class="accordion-panel-inner">
+                    <p data-cms="community.accordionBody">
+                      Guided by community psychiatry principles, multidisciplinary teams partner with local volunteers, primary caregivers, and families to reduce barriers to care. Services integrate structured home follow-ups, confidential tele-consultations, psychosocial rehabilitation, and dignity-centered recovery plans tailored to each individual's social context.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES (WHAT WE DO) — BOTANICAL EMERALD SHOWCASE CAROUSEL (Attachment 1) -->
+    <section class="section section--sage services-section" id="services">
+      <div class="container">
+        <div class="services-top-row reveal" data-reveal="fade-up">
+          <div>
+            <p class="eyebrow">What We Do</p>
+            <h2 class="section-title services-title" data-cms="services.heading">Services (What We Do)</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Services scroll controls">
+            <button type="button" class="circle-arrow" data-services-prev aria-label="Previous service">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="circle-arrow" data-services-next aria-label="Next service">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="services-botanical-banner reveal" data-reveal="scale-in" data-delay="100">
+          <!-- Organic botanical wave silhouettes inspired by Attachment 1 -->
+          <div class="botanical-waves" aria-hidden="true">
+            <svg viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-40 310 C 120 140, 290 120, 420 290 C 520 420, 620 60, 810 170 C 980 270, 1080 110, 1260 220 L 1260 440 L -40 440 Z" fill="rgba(255,255,255,0.045)" />
+              <path d="M180 420 C 260 190, 410 70, 560 190 C 710 310, 860 90, 1060 210 L 1220 420 Z" fill="rgba(217,229,195,0.04)" />
+              <path d="M-20 190 C 140 60, 280 260, 460 110 C 640 -40, 820 220, 1220 60" stroke="rgba(217,229,195,0.12)" stroke-width="1.2" />
+              <path d="M260 420 C 310 210, 420 40, 540 0" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+              <path d="M680 420 C 760 240, 890 100, 1080 0" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            </svg>
+          </div>
+
+          <div class="services-viewport" data-services-viewport>
+            <div class="services-track" id="cms-services-track" data-services-track>
+              <!-- Hydrated from CMS / defaults -->
+            </div>
+          </div>
+
+          <div class="services-dots" id="services-dots" aria-label="Services pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ACROSS SETTINGS — PROGRAMMES & INTEGRATED CARE (Attachment 5 UI, Auto-Scroll & Scrollable) -->
+    <section class="section section--white settings-section" id="across-settings">
+      <div class="container container--wide">
+        <div class="settings-layout">
+          <div class="settings-left reveal" data-reveal="fade-right">
+            <p class="eyebrow" data-cms="acrossSettings.eyebrow">Across Settings</p>
+            <h2 class="section-title settings-title" data-cms="acrossSettings.title">Programmes and integrated care</h2>
+
+            <div class="settings-pager" aria-label="Programmes pagination">
+              <button type="button" class="settings-nav-btn" data-settings-prev aria-label="Previous programme">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="settings-numbers" id="settings-numbers" role="tablist" aria-label="Programme slides"></div>
+              <button type="button" class="settings-nav-btn" data-settings-next aria-label="Next programme">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-right reveal" data-reveal="fade-left" data-delay="120">
+            <div class="settings-tint-backdrop" aria-hidden="true"></div>
+            <div class="settings-viewport" data-settings-viewport>
+              <div class="settings-track" id="cms-settings-track" data-settings-track>
+                <!-- Hydrated from CMS / defaults -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROGRAMME MILESTONES — ACHIEVEMENTS OF THE RYTHM PROJECT (Attachment 4 UI) -->
+    <section class="section section--cream milestones-section" id="milestones">
+      <div class="container">
+        <div class="milestones-header reveal" data-reveal="fade-up">
+          <div class="milestones-header-left">
+            <p class="eyebrow" data-cms="milestones.eyebrow">Programme Milestones</p>
+            <h2 class="section-title" data-cms="milestones.title">Achievements of the Rythm Project</h2>
+          </div>
+          <div class="milestones-header-right">
+            <p class="body-copy" data-cms="milestones.description">
+              Rythm regularly analyses its services and shares findings through research and publications. Its work includes expanding access to community care and contributing insights to the wider mental health community.
+            </p>
+          </div>
+        </div>
+
+        <!-- Top Overlapping Dark-Green Feature Cards (Attachment 4 Top) -->
+        <div class="milestones-cards-grid" id="cms-milestones-cards">
+          <!-- Hydrated from CMS / defaults -->
+        </div>
+      </div>
+
+      <!-- Bottom Full-Bleed Photo-Backed Forest Green Stats Strip (Attachment 4 Bottom) -->
+      <div class="milestones-stats-banner reveal" data-reveal="fade-up" id="cms-stats-banner">
+        <div class="milestones-stats-bg" id="cms-stats-bg" aria-hidden="true"></div>
+        <div class="milestones-stats-overlay" aria-hidden="true"></div>
+        <div class="container milestones-stats-inner">
+          <div class="milestones-stats-grid" id="cms-milestones-stats">
+            <!-- Hydrated from CMS / defaults -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TEAM MEMBERS SECTION — 3-CARD ALIGNED AUTO-SCROLL SHOWCASE -->
+    <section class="section section--cream team-section" id="team">
+      <div class="container">
+        <div class="team-header reveal" data-reveal="fade-up">
+          <div>
+            <p class="eyebrow" data-cms="team.eyebrow">Team Members</p>
+            <h2 class="section-title" data-cms="team.title">Meet our Team</h2>
+          </div>
+
+          <div class="team-controls" aria-label="Team carousel controls">
+            <button type="button" class="circle-arrow" data-team-prev aria-label="Previous team members">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="circle-arrow" data-team-next aria-label="Next team members">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="team-viewport reveal" data-reveal="fade-up" data-delay="100" data-team-viewport>
+          <div class="team-track" id="cms-team-track" data-team-track>
+            <!-- Hydrated from CMS / defaults -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. AUTO-SCROLLING IMAGE GALLERY BEFORE FOOTER -->
+    <section class="section section--white gallery-section" id="gallery" aria-label="Community Image Gallery">
+      <div class="container">
+        <div class="gallery-header reveal" data-reveal="fade-up">
+          <p class="eyebrow" data-cms="gallery.eyebrow">Moments in Care</p>
+          <h2 class="section-title" data-cms="gallery.title">Community Gallery</h2>
+        </div>
+      </div>
+
+      <div class="gallery-marquee-wrap reveal" data-reveal="fade-up" data-delay="100">
+        <div class="gallery-marquee-track" id="cms-gallery-track">
+          <!-- Hydrated from CMS / defaults -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. FOOTER (Deep Forest Green #0D3B26) -->
+  <div class="footer-backdrop">
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: Logo -->
+          <div class="footer-col footer-brand-col">
+            <a href="#top" class="footer-brand-lockup" aria-label="Rytm Health Foundation">
+              <span class="brand-mark" data-cms-footer-logo-slot>
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="38" height="38" rx="8" fill="#FFFFFF" />
+                  <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#0D3B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#166534" />
+                </svg>
+              </span>
+              <span class="footer-brand-text">
+                <span class="footer-brand-name" data-cms="brand.name">RYTM</span>
+                <span class="footer-brand-sub" data-cms="brand.subtitleFlat">Health Foundation</span>
+              </span>
+            </a>
+            <p class="footer-tagline" data-cms="footer.tagline">
+              An initiative of IQRAA International Hospital and Research Centre dedicated to accessible, rights-based mental health care.
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links" id="cms-footer-links">
+              <li><a href="#about">About Rythm</a></li>
+              <li><a href="#programmes">Our Programmes</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#milestones">Sharing Learning</a></li>
+              <li><a href="#services">Access to Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Contact Info -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact Info</h3>
+            <ul class="footer-contact">
+              <li>
+                <span class="footer-contact-label">Phone</span>
+                <a href="tel:+914952379100" id="cms-footer-phone">+91 495 237 9100</a>
+              </li>
+              <li>
+                <span class="footer-contact-label">Email</span>
+                <a href="mailto:care@rytmhealth.org" id="cms-footer-email">care@rytmhealth.org</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Social Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Follow Us</h3>
+            <ul class="footer-socials" id="cms-footer-socials">
+              <!-- Hydrated from CMS -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-cms="footer.copyrightLeft">&copy; 2026 Rytm Health Foundation. All rights reserved.</p>
+          <div class="footer-bottom-right">
+            <span data-cms="footer.copyrightRight">IQRAA International Hospital &amp; Research Centre</span>
+            <span class="footer-dot-sep" aria-hidden="true">·</span>
+            <a href="/admin" class="footer-admin-link">Admin Login</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

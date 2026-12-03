@@ -1,0 +1,8 @@
+# Private generated admin credentials & signing secret (auto-created on first run)
+data/admin-auth.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
