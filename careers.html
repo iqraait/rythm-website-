@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Rytm Health Foundation</title>
+  <meta name="description" content="Explore current openings and submit your application with resume to join Rytm Health Foundation's multidisciplinary mental health team." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="careers.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/" class="brand-lockup" aria-label="Rytm Health Foundation Home">
+        <span class="brand-mark" data-cms-logo-slot>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="38" height="38" rx="8" fill="#0D3B26" />
+            <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#D9E5C3" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name" data-cms="brand.name">RYTM</span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle" data-cms="brand.subtitle">Health<br />Foundation</span>
+      </a>
+
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list" id="cms-nav-list">
+          <li><a href="/#about" class="nav-link">About Rythm</a></li>
+          <li><a href="/#programmes" class="nav-link">Our Programmes</a></li>
+          <li><a href="/#team" class="nav-link">Team</a></li>
+          <li><a href="/#milestones" class="nav-link">Sharing Learning</a></li>
+          <li><a href="/#services" class="nav-link">Access to Support</a></li>
+          <li><a href="/careers" class="nav-link is-active">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- EDITORIAL CAREERS INTRO BANNER -->
+    <section class="careers-hero">
+      <div class="careers-hero-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-40 260 C 200 120, 420 110, 620 240 C 820 350, 1080 90, 1480 200 L 1480 340 L -40 340 Z" fill="rgba(255,255,255,0.045)" />
+          <path d="M0 160 C 260 60, 520 220, 840 90 C 1100 -10, 1280 140, 1460 70" stroke="rgba(217,229,195,0.14)" stroke-width="1.2" />
+        </svg>
+      </div>
+      <div class="container careers-hero-inner">
+        <p class="careers-hero-eyebrow" data-cms="careers.eyebrow">Join Our Mission</p>
+        <h1 class="careers-hero-title" data-cms="careers.title">Careers at Rytm</h1>
+        <p class="careers-hero-subtitle" data-cms="careers.subtitle">
+          Build a meaningful career advancing rights-based community mental health, clinical care, outreach, and research across Kerala and Tamil Nadu.
+        </p>
+        <div class="careers-hero-actions">
+          <a href="#current-openings" class="careers-hero-btn careers-hero-btn--primary">View Current Openings</a>
+          <a href="#apply-section" class="careers-hero-btn careers-hero-btn--ghost">Submit General Application →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CURRENT OPENINGS (Warm Cream #F8F6F0) -->
+    <section class="section section--cream openings-section" id="current-openings">
+      <div class="container">
+        <div class="openings-header reveal" data-reveal="fade-up">
+          <div>
+            <p class="eyebrow" data-cms="careers.openingsEyebrow">Current Openings</p>
+            <h2 class="section-title" data-cms="careers.openingsTitle">Explore Available Opportunities</h2>
+          </div>
+          <div class="openings-filters" id="openings-filters" role="tablist" aria-label="Filter openings by category">
+            <!-- Dynamically hydrated -->
+          </div>
+        </div>
+
+        <div class="openings-list" id="openings-list">
+          <!-- Dynamically hydrated from CMS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMMON APPLICATION & RESUME SUBMISSION FORM (Soft Sage #EFF2EE) -->
+    <section class="section section--sage apply-section" id="apply-section">
+      <div class="container">
+        <div class="apply-grid">
+          <div class="apply-info reveal" data-reveal="fade-right">
+            <p class="eyebrow" data-cms="careers.formEyebrow">Apply Now</p>
+            <h2 class="section-title" data-cms="careers.formTitle">Submit Your Application</h2>
+            <p class="body-copy apply-intro" data-cms="careers.formDescription">
+              Select a current opening above or submit a general application with your resume. Every application is sent directly to our recruitment inbox.
+            </p>
+
+            <div class="apply-notes">
+              <div class="apply-note-item">
+                <span class="apply-note-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Direct Recruitment Email</strong>
+                  <p>Applications &amp; resumes are forwarded to <a href="mailto:care@rytmhealth.org" id="careers-recipient-display">care@rytmhealth.org</a></p>
+                </div>
+              </div>
+              <div class="apply-note-item">
+                <span class="apply-note-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Accepted Resume Formats</strong>
+                  <p>PDF, DOC, or DOCX documents up to 10 MB.</p>
+                </div>
+              </div>
+              <div class="apply-note-item">
+                <span class="apply-note-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Open to General Applications</strong>
+                  <p>Don't see a matching role? Choose "General Application" to share your CV for upcoming openings, fellowships, or volunteer opportunities.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="apply-form-card reveal" data-reveal="fade-left" data-delay="100">
+            <!-- Active selected role banner -->
+            <div class="selected-role-bar" id="selected-role-bar" hidden>
+              <div>
+                <span class="selected-role-label">Applying for</span>
+                <strong id="selected-role-name"></strong>
+              </div>
+              <button type="button" class="selected-role-reset" id="reset-role-btn">Switch to General Application</button>
+            </div>
+
+            <form id="career-apply-form" class="career-form" novalidate>
+              <div class="form-field">
+                <label for="apply-position">Position / Opportunity <span class="req">*</span></label>
+                <select id="apply-position" name="position" required>
+                  <option value="general">General Application / Other Roles</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="apply-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="apply-name" name="fullName" placeholder="e.g. Dr. Ananya Nair" required autocomplete="name" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="apply-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="apply-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                </div>
+                <div class="form-field">
+                  <label for="apply-phone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="apply-phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="apply-location">Current City / Location</label>
+                  <input type="text" id="apply-location" name="location" placeholder="e.g. Kozhikode, Kerala" />
+                </div>
+                <div class="form-field">
+                  <label for="apply-experience">Qualification / Experience</label>
+                  <input type="text" id="apply-experience" name="experience" placeholder="e.g. M.Phil Clinical Psychology, 2 yrs" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="apply-cover">Cover Note / Message</label>
+                <textarea id="apply-cover" name="coverNote" rows="4" placeholder="Tell us briefly about your clinical, community, or research experience and interest in joining Rytm..."></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="apply-resume">Upload Resume / CV <span class="req">*</span></label>
+                <div class="resume-dropzone" id="resume-dropzone">
+                  <input type="file" id="apply-resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+                  <div class="dropzone-empty" id="dropzone-empty">
+                    <span class="dropzone-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </span>
+                    <p><strong>Click to upload</strong> or drag and drop your resume</p>
+                    <span>PDF, DOC, or DOCX — max 10 MB</span>
+                  </div>
+                  <div class="dropzone-selected" id="dropzone-selected" hidden>
+                    <div class="dropzone-file-info">
+                      <strong id="resume-file-name"></strong>
+                      <span id="resume-file-size"></span>
+                    </div>
+                    <button type="button" class="dropzone-remove" id="remove-resume-btn">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="form-feedback form-feedback--error" id="apply-error" hidden></p>
+
+              <button type="submit" class="apply-submit-btn" id="apply-submit-btn">
+                <span>Submit Application</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <!-- Success Confirmation State -->
+            <div class="apply-success" id="apply-success" hidden>
+              <div class="apply-success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Application Received</h3>
+              <p id="apply-success-message">
+                Thank you for applying to Rytm Health Foundation. Your application and resume have been submitted successfully.
+              </p>
+              <button type="button" class="apply-again-btn" id="apply-again-btn">Submit Another Application</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Deep Forest Green #0D3B26) -->
+  <div class="footer-backdrop footer-backdrop--sage">
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand-col">
+            <a href="/" class="footer-brand-lockup" aria-label="Rytm Health Foundation">
+              <span class="brand-mark" data-cms-footer-logo-slot>
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="38" height="38" rx="8" fill="#FFFFFF" />
+                  <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#0D3B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#166534" />
+                </svg>
+              </span>
+              <span class="footer-brand-text">
+                <span class="footer-brand-name" data-cms="brand.name">RYTM</span>
+                <span class="footer-brand-sub" data-cms="brand.subtitleFlat">Health Foundation</span>
+              </span>
+            </a>
+            <p class="footer-tagline" data-cms="footer.tagline">
+              An initiative of IQRAA International Hospital and Research Centre dedicated to accessible, rights-based mental health care.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links" id="cms-footer-links">
+              <li><a href="/#about">About Rythm</a></li>
+              <li><a href="/#programmes">Our Programmes</a></li>
+              <li><a href="/#team">Team</a></li>
+              <li><a href="/#milestones">Sharing Learning</a></li>
+              <li><a href="/#services">Access to Support</a></li>
+              <li><a href="/careers">Careers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact Info</h3>
+            <ul class="footer-contact">
+              <li>
+                <span class="footer-contact-label">Phone</span>
+                <a href="tel:+914952379100" id="cms-footer-phone">+91 495 237 9100</a>
+              </li>
+              <li>
+                <span class="footer-contact-label">Email</span>
+                <a href="mailto:care@rytmhealth.org" id="cms-footer-email">care@rytmhealth.org</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Follow Us</h3>
+            <ul class="footer-socials" id="cms-footer-socials"></ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-cms="footer.copyrightLeft">&copy; 2026 Rytm Health Foundation. All rights reserved.</p>
+          <div class="footer-bottom-right">
+            <span data-cms="footer.copyrightRight">IQRAA International Hospital &amp; Research Centre</span>
+            <span class="footer-dot-sep" aria-hidden="true">·</span>
+            <a href="/admin" class="footer-admin-link">Admin Login</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="careers.js"></script>
+</body>
+</html>

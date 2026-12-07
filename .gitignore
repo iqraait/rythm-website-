@@ -1,5 +1,13 @@
-# Private generated admin credentials & signing secret (auto-created on first run)
+# Private SSH keys & certificates (NEVER commit!)
+*.pem
+*.key
+rhythm_website.pem
+
+# Private generated admin credentials, SMTP secrets & applicant submissions
 data/admin-auth.json
+data/smtp-config.json
+data/applications.json
+uploads/resumes/
 
 # OS & Editor files
 .DS_Store

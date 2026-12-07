@@ -8,7 +8,8 @@
       { "label": "Our Programmes", "href": "#programmes" },
       { "label": "Team", "href": "#team" },
       { "label": "Sharing Learning", "href": "#milestones" },
-      { "label": "Access to Support", "href": "#services" }
+      { "label": "Access to Support", "href": "#services" },
+      { "label": "Careers", "href": "/careers" }
     ]
   },
   "hero": {
@@ -257,6 +258,55 @@
         "id": "gal-6",
         "src": "assets/community-outreach.jpg",
         "caption": "Rights-Based Psychosocial Follow-up"
+      }
+    ]
+  },
+  "careers": {
+    "eyebrow": "Join Our Mission",
+    "title": "Careers at Rytm",
+    "subtitle": "Build a meaningful career advancing rights-based community mental health, clinical care, outreach, and research across Kerala and Tamil Nadu.",
+    "openingsEyebrow": "Current Openings",
+    "openingsTitle": "Explore Available Opportunities",
+    "formEyebrow": "Apply Now",
+    "formTitle": "Submit Your Application",
+    "formDescription": "Select a current opening above or submit a general application with your resume. Every application is sent directly to our recruitment inbox.",
+    "recipientEmail": "care@rytmhealth.org",
+    "openings": [
+      {
+        "id": "job-1",
+        "title": "Clinical Psychologist",
+        "category": "Clinical",
+        "type": "Full-Time",
+        "location": "Kozhikode, Kerala",
+        "experience": "1–3 Years",
+        "closingDate": "Open Until Filled",
+        "status": "Open",
+        "summary": "Deliver evidence-based psychological assessments, individual and family therapy, and campus mental health workshops in collaboration with psychiatrists and social workers.",
+        "requirements": "M.Phil in Clinical Psychology (RCI licensed preferred), strong empathy in community settings, and fluency in Malayalam and English."
+      },
+      {
+        "id": "job-2",
+        "title": "Psychiatric Social Worker — Community Outreach",
+        "category": "Community Outreach",
+        "type": "Full-Time",
+        "location": "Wayanad & Gudalur",
+        "experience": "1+ Year",
+        "closingDate": "Open Until Filled",
+        "status": "Open",
+        "summary": "Coordinate community psychiatry clinic camps, conduct structured home visits, facilitate disability documentation support, and partner with local volunteers.",
+        "requirements": "MSW (Medical & Psychiatric Social Work) with field experience in community health programmes and willingness to travel across rural clinic sites."
+      },
+      {
+        "id": "job-3",
+        "title": "Mental Health Research & Documentation Fellow",
+        "category": "Research & Fellowship",
+        "type": "Fellowship / Contract",
+        "location": "Kozhikode (Hybrid)",
+        "experience": "0–2 Years",
+        "closingDate": "Open Until Filled",
+        "status": "Open",
+        "summary": "Support outcome analysis across Rytm's 18 community clinics, assist with academic publications, conference posters, and rights-based programme documentation.",
+        "requirements": "Master's in Public Health, Psychology, or Social Work with strong academic writing and data analysis skills."
       }
     ]
   },

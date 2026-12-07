@@ -57,6 +57,7 @@
         { label: 'Team', href: '#team' },
         { label: 'Sharing Learning', href: '#milestones' },
         { label: 'Access to Support', href: '#services' },
+        { label: 'Careers', href: '/careers' },
       ],
     },
     hero: {

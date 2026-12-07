@@ -41,6 +41,8 @@
     milestones: 'Programme Milestones & Stats',
     team: 'Team Members',
     gallery: 'Community Image Gallery',
+    careers: 'Careers Page, Job Openings & Email Settings',
+    applications: 'Submitted Job Applications',
     footer: 'Footer & Contact Info',
     security: 'Admin Security Settings',
   };
@@ -182,6 +184,12 @@
         break;
       case 'gallery':
         renderGalleryTab();
+        break;
+      case 'careers':
+        renderCareersTab();
+        break;
+      case 'applications':
+        renderApplicationsTab();
         break;
       case 'footer':
         renderFooterTab();
@@ -848,6 +856,352 @@
         showToast(err.message, true);
       }
     });
+  }
+
+  function ensureCareersState() {
+    if (!state.careers) {
+      state.careers = {
+        eyebrow: 'Join Our Mission',
+        title: 'Careers at Rytm',
+        subtitle: 'Build a meaningful career advancing rights-based community mental health.',
+        openingsEyebrow: 'Current Openings',
+        openingsTitle: 'Explore Available Opportunities',
+        formEyebrow: 'Apply Now',
+        formTitle: 'Submit Your Application',
+        formDescription: 'Select a current opening above or submit a general application with your resume.',
+        recipientEmail: state.footer?.email || 'care@rytmhealth.org',
+        openings: [],
+      };
+    }
+    if (!Array.isArray(state.careers.openings)) state.careers.openings = [];
+    return state.careers;
+  }
+
+  function renderCareersTab() {
+    const c = ensureCareersState();
+    workspace.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Careers Page Header &amp; Copy</h3>
+            <p>Controls the dedicated /careers page banner and both section headings. Click "Save &amp; Publish" to apply changes.</p>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Banner Eyebrow</label>
+            <input type="text" data-path="careers.eyebrow" value="${esc(c.eyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Banner Title</label>
+            <input type="text" data-path="careers.title" value="${esc(c.title)}" />
+          </div>
+          <div class="field field--full">
+            <label>Banner Subtitle</label>
+            <textarea rows="2" data-path="careers.subtitle">${esc(c.subtitle)}</textarea>
+          </div>
+          <div class="field">
+            <label>Openings Section Eyebrow</label>
+            <input type="text" data-path="careers.openingsEyebrow" value="${esc(c.openingsEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Openings Section Heading</label>
+            <input type="text" data-path="careers.openingsTitle" value="${esc(c.openingsTitle)}" />
+          </div>
+          <div class="field">
+            <label>Application Form Eyebrow</label>
+            <input type="text" data-path="careers.formEyebrow" value="${esc(c.formEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Application Form Heading</label>
+            <input type="text" data-path="careers.formTitle" value="${esc(c.formTitle)}" />
+          </div>
+          <div class="field field--full">
+            <label>Application Form Intro Text</label>
+            <textarea rows="2" data-path="careers.formDescription">${esc(c.formDescription)}</textarea>
+          </div>
+          <div class="field field--full">
+            <label>Recruitment Recipient Email (Displayed on Page &amp; Default Email Target)</label>
+            <input type="email" data-path="careers.recipientEmail" value="${esc(c.recipientEmail || '')}" placeholder="hr@rytmhealth.org" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Job Openings &amp; Opportunities (${c.openings.length})</h3>
+            <p>Post jobs, fellowships, internships, or volunteer roles. Set Status to "Closed" to hide an opening without deleting it.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="add-job-btn">+ Post New Opening</button>
+        </div>
+        ${
+          c.openings.length === 0
+            ? '<p style="color:#4B5563;font-size:0.88rem;">No openings posted yet. Click "+ Post New Opening" to add a job or fellowship.</p>'
+            : c.openings
+                .map(
+                  (job, i) => `
+          <div class="item-card">
+            <div class="item-card-head">
+              <span class="item-card-title">
+                Opening ${i + 1}: ${esc(job.title)}
+                <span class="badge-pill ${String(job.status || 'Open').toLowerCase() === 'closed' ? 'badge-pill--red' : 'badge-pill--green'}" style="margin-left:0.5rem;">${esc(job.status || 'Open')}</span>
+              </span>
+              <div class="item-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-move="careers.openings:${i}:-1">↑</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-move="careers.openings:${i}:1">↓</button>
+                <button type="button" class="btn btn-danger btn-sm" data-delete="careers.openings:${i}">Delete</button>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Job / Opportunity Title</label>
+                <input type="text" data-path="careers.openings.${i}.title" value="${esc(job.title)}" />
+              </div>
+              <div class="field">
+                <label>Category (e.g. Clinical, Community Outreach, Internship, Volunteer)</label>
+                <input type="text" data-path="careers.openings.${i}.category" value="${esc(job.category || '')}" />
+              </div>
+              <div class="field">
+                <label>Employment Type (e.g. Full-Time, Part-Time, Fellowship)</label>
+                <input type="text" data-path="careers.openings.${i}.type" value="${esc(job.type || '')}" />
+              </div>
+              <div class="field">
+                <label>Location</label>
+                <input type="text" data-path="careers.openings.${i}.location" value="${esc(job.location || '')}" />
+              </div>
+              <div class="field">
+                <label>Experience Required</label>
+                <input type="text" data-path="careers.openings.${i}.experience" value="${esc(job.experience || '')}" />
+              </div>
+              <div class="field">
+                <label>Closing Date / Label</label>
+                <input type="text" data-path="careers.openings.${i}.closingDate" value="${esc(job.closingDate || '')}" placeholder="Open Until Filled" />
+              </div>
+              <div class="field">
+                <label>Visibility Status</label>
+                <select data-path="careers.openings.${i}.status" data-rerender="1">
+                  <option value="Open" ${String(job.status || 'Open') !== 'Closed' ? 'selected' : ''}>Open (Visible on Careers Page)</option>
+                  <option value="Closed" ${String(job.status) === 'Closed' ? 'selected' : ''}>Closed (Hidden from Careers Page)</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label>Role Summary</label>
+                <textarea rows="3" data-path="careers.openings.${i}.summary">${esc(job.summary || '')}</textarea>
+              </div>
+              <div class="field field--full">
+                <label>Qualifications &amp; Requirements</label>
+                <textarea rows="3" data-path="careers.openings.${i}.requirements">${esc(job.requirements || '')}</textarea>
+              </div>
+            </div>
+          </div>`
+                )
+                .join('')
+        }
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Application Email Delivery (SMTP Settings)</h3>
+            <p>Configure SMTP (e.g. Gmail with App Password, Outlook, or Hospital Mail Server) so every resume submission is emailed straight to your inbox.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="smtp-test-btn">Send Test Email</button>
+        </div>
+        <form id="smtp-form" class="field-grid">
+          <div class="field">
+            <label>SMTP Host</label>
+            <input type="text" id="smtp-host" placeholder="e.g. smtp.gmail.com" />
+          </div>
+          <div class="field">
+            <label>SMTP Port</label>
+            <input type="text" id="smtp-port" value="587" placeholder="587 (STARTTLS) or 465 (SSL)" />
+          </div>
+          <div class="field">
+            <label>SMTP Username / Email</label>
+            <input type="text" id="smtp-user" placeholder="careers@rytmhealth.org" />
+          </div>
+          <div class="field">
+            <label>SMTP Password / App Password <span id="smtp-pass-hint" style="font-weight:400;color:#4B5563;"></span></label>
+            <input type="password" id="smtp-pass" placeholder="Leave blank to keep saved password" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label>Sender Display Name</label>
+            <input type="text" id="smtp-from-name" placeholder="Rytm Health Foundation Careers" />
+          </div>
+          <div class="field">
+            <label>Deliver Applications To (Email Address)</label>
+            <input type="email" id="smtp-recipient" placeholder="hr@rytmhealth.org" />
+          </div>
+          <div class="field field--full">
+            <label class="checkbox-row">
+              <input type="checkbox" id="smtp-secure" />
+              <span>Use implicit SSL/TLS (check this for Port 465; leave unchecked for Port 587 STARTTLS)</span>
+            </label>
+          </div>
+          <div class="field field--full">
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Save Email Settings</button>
+          </div>
+        </form>
+      </div>`;
+
+    document.getElementById('add-job-btn')?.addEventListener('click', () => {
+      c.openings.unshift({
+        id: `job-${Date.now()}`,
+        title: 'New Position Title',
+        category: 'Clinical',
+        type: 'Full-Time',
+        location: 'Kozhikode, Kerala',
+        experience: '1+ Year',
+        closingDate: 'Open Until Filled',
+        status: 'Open',
+        summary: 'Describe the role responsibilities and community impact.',
+        requirements: 'List required qualifications, certifications, and language skills.',
+      });
+      markDirty();
+      renderTab();
+    });
+
+    // Hydrate current SMTP settings
+    api('/api/smtp', { method: 'GET' })
+      .then((cfg) => {
+        const hostEl = document.getElementById('smtp-host');
+        if (!hostEl) return;
+        hostEl.value = cfg.host || '';
+        document.getElementById('smtp-port').value = cfg.port || 587;
+        document.getElementById('smtp-user').value = cfg.user || '';
+        document.getElementById('smtp-from-name').value = cfg.fromName || 'Rytm Health Foundation Careers';
+        document.getElementById('smtp-recipient').value = cfg.recipientEmail || c.recipientEmail || '';
+        document.getElementById('smtp-secure').checked = Boolean(cfg.secure);
+        const hint = document.getElementById('smtp-pass-hint');
+        if (hint) hint.textContent = cfg.hasPassword ? '(Password saved)' : '(Not set yet)';
+      })
+      .catch(() => {});
+
+    document.getElementById('smtp-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/smtp', {
+          method: 'PUT',
+          body: JSON.stringify({
+            host: document.getElementById('smtp-host').value,
+            port: Number(document.getElementById('smtp-port').value) || 587,
+            secure: document.getElementById('smtp-secure').checked,
+            user: document.getElementById('smtp-user').value,
+            pass: document.getElementById('smtp-pass').value,
+            fromName: document.getElementById('smtp-from-name').value,
+            fromEmail: document.getElementById('smtp-user').value,
+            recipientEmail: document.getElementById('smtp-recipient').value,
+          }),
+        });
+        document.getElementById('smtp-pass').value = '';
+        const hint = document.getElementById('smtp-pass-hint');
+        if (hint) hint.textContent = '(Password saved)';
+        showToast('Email / SMTP settings saved!');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('smtp-test-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('smtp-test-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await api('/api/smtp/test', { method: 'POST' });
+        showToast(`Test email sent successfully to ${res.sentTo}!`);
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Test Email';
+      }
+    });
+  }
+
+  async function renderApplicationsTab() {
+    workspace.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Submitted Career Applications</h3>
+            <p>Loading applications...</p>
+          </div>
+        </div>
+      </div>`;
+
+    try {
+      const { applications = [] } = await api('/api/applications', { method: 'GET' });
+      workspace.innerHTML = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Submitted Career Applications (${applications.length})</h3>
+              <p>Every submission from /careers is stored securely here and automatically emailed when SMTP is configured.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-apps-btn">Refresh</button>
+          </div>
+          ${
+            applications.length === 0
+              ? '<p style="color:#4B5563;font-size:0.88rem;">No applications received yet.</p>'
+              : applications
+                  .map((app) => {
+                    const dateStr = app.submittedAt ? new Date(app.submittedAt).toLocaleString() : '';
+                    let badgeHtml = '<span class="badge-pill badge-pill--amber">Saved locally (SMTP not configured)</span>';
+                    if (app.emailStatus === 'sent') {
+                      badgeHtml = `<span class="badge-pill badge-pill--green">Emailed to ${esc(app.recipientEmail)}</span>`;
+                    } else if (app.emailStatus === 'failed') {
+                      badgeHtml = `<span class="badge-pill badge-pill--red" title="${esc(app.emailError || '')}">Email failed (Saved locally)</span>`;
+                    }
+                    return `
+                <div class="item-card">
+                  <div class="item-card-head">
+                    <div>
+                      <span class="item-card-title">${esc(app.fullName)}</span>
+                      <span class="badge-pill badge-pill--sage" style="margin-left:0.5rem;">${esc(app.positionTitle)}</span>
+                      <span style="margin-left:0.4rem;">${badgeHtml}</span>
+                    </div>
+                    <div class="item-card-actions">
+                      ${
+                        app.resumeStoredName
+                          ? `<a href="/api/applications/${encodeURIComponent(app.id)}/resume" class="btn btn-primary btn-sm">Download Resume</a>`
+                          : ''
+                      }
+                      <a href="mailto:${esc(app.email)}?subject=${encodeURIComponent('Regarding your application for ' + app.positionTitle)}" class="btn btn-secondary btn-sm">Reply</a>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-app="${esc(app.id)}">Delete</button>
+                    </div>
+                  </div>
+                  <div class="app-meta-grid">
+                    <div><strong>Email:</strong> ${esc(app.email)}</div>
+                    <div><strong>Phone:</strong> ${esc(app.phone)}</div>
+                    ${app.location ? `<div><strong>Location:</strong> ${esc(app.location)}</div>` : ''}
+                    ${app.experience ? `<div><strong>Qualification / Exp.:</strong> ${esc(app.experience)}</div>` : ''}
+                    <div><strong>Resume File:</strong> ${esc(app.resumeFilename || '—')}</div>
+                    <div><strong>Submitted:</strong> ${esc(dateStr)}</div>
+                  </div>
+                  ${app.coverNote ? `<div class="app-cover-box">${esc(app.coverNote)}</div>` : ''}
+                </div>`;
+                  })
+                  .join('')
+          }
+        </div>`;
+
+      document.getElementById('refresh-apps-btn')?.addEventListener('click', () => renderApplicationsTab());
+      workspace.querySelectorAll('[data-delete-app]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!window.confirm('Delete this application and its uploaded resume?')) return;
+          try {
+            await api(`/api/applications/${encodeURIComponent(btn.dataset.deleteApp)}`, { method: 'DELETE' });
+            showToast('Application deleted.');
+            renderApplicationsTab();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+      });
+    } catch (err) {
+      workspace.innerHTML = `<div class="panel"><p class="form-error">${esc(err.message)}</p></div>`;
+    }
   }
 
   function renderFooterTab() {
