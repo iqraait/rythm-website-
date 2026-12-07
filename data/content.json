@@ -3,11 +3,14 @@
     "name": "RYTM",
     "subtitle": "Health Foundation",
     "logoUrl": "",
+    "footerLogoUrl": "",
+    "logoHeight": 48,
+    "showTextWithLogo": false,
     "navLinks": [
-      { "label": "About Rythm", "href": "#about" },
+      { "label": "About Us", "href": "/about" },
       { "label": "Our Programmes", "href": "#programmes" },
       { "label": "Team", "href": "#team" },
-      { "label": "Sharing Learning", "href": "#milestones" },
+      { "label": "Research & Publications", "href": "/research" },
       { "label": "Access to Support", "href": "#services" },
       { "label": "Careers", "href": "/careers" }
     ]
@@ -258,6 +261,121 @@
         "id": "gal-6",
         "src": "assets/community-outreach.jpg",
         "caption": "Rights-Based Psychosocial Follow-up"
+      }
+    ]
+  },
+  "aboutPage": {
+    "eyebrow": "About Us",
+    "title": "Compassion, Dignity & Community Mental Health",
+    "subtitle": "Initiated by IQRAA International Hospital and Research Centre, Rytm Health Foundation brings rights-based mental health care closer to every individual, family, and community.",
+    "storyEyebrow": "Who We Are",
+    "storyTitle": "Rooted in Community, Guided by Clinical Excellence",
+    "storyParagraph1": "Rythm is a comprehensive mental health programme initiated by IQRAA International Hospital and Research Centre. It brings together community mental health, campus mental health, liaison psychiatry, and orphanage mental health programmes to support vulnerable populations across Kerala and Tamil Nadu.",
+    "storyParagraph2": "Through 18 community psychiatry clinics, over 630 home visits, tele-mental health consultations, and trained local volunteer networks, Rytm bridges the gap between tertiary hospital psychiatry and everyday community life—upholding autonomy, confidentiality, and active family participation in recovery.",
+    "storyImage": "assets/community-outreach.jpg",
+    "visionTitle": "Our Vision",
+    "visionText": "Equitable, stigma-free, rights-based mental health care accessible to every individual and family regardless of geography or socioeconomic background.",
+    "missionTitle": "Our Mission",
+    "missionText": "Deliver integrated clinical, community, campus, and home-based psychiatric care while advancing psychosocial rehabilitation, caregiver empowerment, and evidence-led research.",
+    "coreTeamEyebrow": "Leadership & Governance",
+    "coreTeamTitle": "Core Team",
+    "executiveDirector": {
+      "badge": "Executive Director",
+      "name": "Dr. P. C. Anwer",
+      "role": "Executive Director",
+      "institution": "IQRAA International Hospital & Research Centre · Rytm Health Foundation",
+      "photo": "assets/team-1.jpg",
+      "quote": "True healing begins when clinical excellence meets human dignity right at the doorstep of every community.",
+      "bio": "Dr. P. C. Anwer provides visionary leadership for Rytm Health Foundation and IQRAA International Hospital and Research Centre, championing accessible, compassionate, and sustainable community healthcare initiatives across South India."
+    },
+    "panelEyebrow": "Core & Advisory Panel",
+    "panelTitle": "Panel Members",
+    "panelSubtitle": "Multidisciplinary clinicians, educators, and healthcare leaders guiding Rytm's programmes, ethics, and research.",
+    "panelMembers": [
+      {
+        "id": "panel-1",
+        "name": "Dr. Ashraf P. K.",
+        "role": "Programme Director & Senior Psychiatrist",
+        "credentials": "MD Psychiatry · Clinical Lead",
+        "bio": "Oversees clinical governance, community psychiatry clinics, and multidisciplinary psychiatric care models across Rytm centres.",
+        "photo": "assets/team-1.jpg"
+      },
+      {
+        "id": "panel-2",
+        "name": "Dr. Fathima N.",
+        "role": "Lead Clinical Psychologist",
+        "credentials": "M.Phil Clinical Psychology",
+        "bio": "Leads psychological assessment frameworks, family counselling interventions, and campus youth mental wellbeing initiatives.",
+        "photo": "assets/team-2.jpg"
+      },
+      {
+        "id": "panel-3",
+        "name": "Dr. Arjun Menon",
+        "role": "Liaison & Campus Psychiatry Lead",
+        "credentials": "MD Psychiatry · Academic Coordinator",
+        "bio": "Bridges general hospital medical care with psychiatric support and mentors clinical research and conference publications.",
+        "photo": "assets/team-4.jpg"
+      }
+    ]
+  },
+  "research": {
+    "eyebrow": "Evidence & Learning",
+    "title": "Research & Publications",
+    "subtitle": "Rythm regularly evaluates its community mental health services and contributes evidence-based insights, scientific conference presentations, and field reports to the wider mental health community.",
+    "archiveEyebrow": "Publications & Conferences",
+    "archiveTitle": "Scientific Output & Field Learning",
+    "items": [
+      {
+        "id": "pub-1",
+        "title": "Community Psychiatry Clinic's Impact on Dementia Care: Insight from the Rythm Community Mental Health Care Program",
+        "type": "Conference Poster",
+        "year": "2025",
+        "status": "In Press",
+        "featured": true,
+        "authors": "Rythm Community Mental Health Research Team, IQRAA International Hospital & Research Centre",
+        "venue": "Global Scientific Conference on Community Psychiatry & Dementia Care",
+        "abstract": "Examines longitudinal outcomes and caregiver support impact across Rytm's 18 community psychiatry clinics in Kerala and Tamil Nadu, demonstrating how accessible outpatient units and structured home visits strengthen continuity of care for older adults living with dementia and their families.",
+        "doiUrl": "https://doi.org/10.13140/RG.2.2.28022.61762",
+        "pdfUrl": ""
+      },
+      {
+        "id": "pub-2",
+        "title": "Home-Based Continuity of Care and Volunteer Engagement in Rural Community Mental Health: Lessons from 630+ Home Visits",
+        "type": "Field Report",
+        "year": "2025",
+        "status": "Published",
+        "featured": false,
+        "authors": "Rythm Outreach & Psychosocial Rehabilitation Unit",
+        "venue": "Rytm Annual Programme Evaluation — Kozhikode, Wayanad & Gudalur",
+        "abstract": "Documents collaborative care workflows between psychiatric social workers, community volunteers, and family caregivers across rural and semi-urban districts, highlighting improvements in treatment adherence, autonomy, and social inclusion.",
+        "doiUrl": "",
+        "pdfUrl": ""
+      },
+      {
+        "id": "pub-3",
+        "title": "Integrating Mental Health Literacy and Stigma-Reduction Workshops Across College Campuses",
+        "type": "Journal Article",
+        "year": "2024",
+        "status": "Published",
+        "featured": false,
+        "authors": "Campus Mental Health Initiative, Rytm Health Foundation",
+        "venue": "Community Mental Health & Youth Wellbeing Series",
+        "abstract": "Evaluates interactive psychiatrist- and psychologist-led student workshops aimed at practical coping skills, early help-seeking behaviour, and peer support networks within higher education campuses.",
+        "doiUrl": "",
+        "pdfUrl": ""
+      },
+      {
+        "id": "pub-4",
+        "title": "Facilitating Rights-Based Access to Disability Certification and Social Protection for Persons with Mental Illness",
+        "type": "Policy Brief",
+        "year": "2024",
+        "status": "Published",
+        "featured": false,
+        "authors": "Rytm Access to Support & Social Work Desk",
+        "venue": "IQRAA International Hospital Research & Advocacy Papers",
+        "abstract": "Outlines practical clinic-level documentation pathways enabling beneficiaries and families to secure UDID disability cards and disability pension entitlements with dignity and minimal administrative friction.",
+        "doiUrl": "",
+        "pdfUrl": ""
       }
     ]
   },

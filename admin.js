@@ -32,13 +32,15 @@
   };
 
   const TAB_TITLES = {
-    brand: 'Brand & Header',
+    brand: 'Brand & Auto-Fit Logo Manager',
     hero: 'Hero Banner Carousel',
-    about: 'About Section',
+    about: 'Home: About Section',
+    aboutPage: 'About Us Page — Executive Director & Panel Members',
     community: 'Care Closer to Community',
     services: 'Services (What We Do)',
     acrossSettings: 'Across Settings — Programmes',
     milestones: 'Programme Milestones & Stats',
+    research: 'Research & Publications',
     team: 'Team Members',
     gallery: 'Community Image Gallery',
     careers: 'Careers Page, Job Openings & Email Settings',
@@ -127,23 +129,32 @@
     renderTab();
   }
 
-  function imageUploaderHtml(currentUrl, bindAttr, isSquare = false) {
+  function fileUploaderHtml(currentUrl, bindAttr, accept = 'image/*', buttonLabel = 'Upload Image', isSquare = false) {
+    const isPdf = accept.includes('pdf') && !accept.includes('image');
     const thumbClass = isSquare ? 'upload-thumb upload-thumb--square' : 'upload-thumb';
-    const previewSrc = currentUrl ? esc(currentUrl) : '';
+    const previewHtml = isPdf
+      ? `<div class="upload-thumb upload-thumb--square" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.75rem;color:#0D3B26;">${currentUrl ? 'PDF' : '—'}</div>`
+      : currentUrl
+        ? `<img src="${esc(currentUrl)}" alt="Preview" class="${thumbClass}" />`
+        : `<div class="${thumbClass}"></div>`;
     return `
       <div class="upload-box">
-        ${previewSrc ? `<img src="${previewSrc}" alt="Preview" class="${thumbClass}" />` : `<div class="${thumbClass}"></div>`}
+        ${previewHtml}
         <div class="upload-meta">
-          <input type="text" value="${esc(currentUrl)}" placeholder="Image URL or upload file below" ${bindAttr} />
+          <input type="text" value="${esc(currentUrl)}" placeholder="File URL or upload below" ${bindAttr} />
           <div class="upload-controls">
             <label class="file-label">
-              Upload Image
-              <input type="file" accept="image/*" data-upload-for="${esc(bindAttr)}" />
+              ${esc(buttonLabel)}
+              <input type="file" accept="${esc(accept)}" data-upload-for="${esc(bindAttr)}" />
             </label>
             ${currentUrl ? `<button type="button" class="btn btn-secondary btn-sm" data-clear-for="${esc(bindAttr)}">Clear</button>` : ''}
           </div>
         </div>
       </div>`;
+  }
+
+  function imageUploaderHtml(currentUrl, bindAttr, isSquare = false) {
+    return fileUploaderHtml(currentUrl, bindAttr, 'image/*', 'Upload Image', isSquare);
   }
 
   /* ------------------------------------------------------------------------
@@ -167,6 +178,9 @@
       case 'about':
         renderAboutTab();
         break;
+      case 'aboutPage':
+        renderAboutPageTab();
+        break;
       case 'community':
         renderCommunityTab();
         break;
@@ -178,6 +192,9 @@
         break;
       case 'milestones':
         renderMilestonesTab();
+        break;
+      case 'research':
+        renderResearchTab();
         break;
       case 'team':
         renderTeamTab();
@@ -204,26 +221,72 @@
 
   function renderBrandTab() {
     const b = state.brand;
+    const logoH = Math.min(72, Math.max(28, Number(b.logoHeight) || 48));
+    const showText = Boolean(b.showTextWithLogo);
+    const headerPreview = b.logoUrl
+      ? `<img src="${esc(b.logoUrl)}" alt="Header logo preview" style="height:${logoH}px;" />${
+          showText ? `<span style="font-family:var(--font-serif);font-weight:700;color:#0D3B26;">${esc(b.name)}</span>` : ''
+        }`
+      : `<span style="font-family:var(--font-serif);font-weight:700;color:#0D3B26;font-size:1.2rem;">${esc(b.name)} | <span style="font-family:var(--font-sans);font-size:0.75rem;color:#166534;">${esc(b.subtitle)}</span></span>`;
+
+    const footerSrc = b.footerLogoUrl || b.logoUrl;
+    const footerPreview = footerSrc
+      ? `${
+          b.footerLogoUrl
+            ? `<img src="${esc(footerSrc)}" alt="Footer logo preview" style="height:${logoH}px;" />`
+            : `<span class="logo-preview-pill"><img src="${esc(footerSrc)}" alt="Footer logo preview" style="height:${Math.min(logoH, 46)}px;" /></span>`
+        }${showText ? `<span style="font-family:var(--font-serif);font-weight:700;color:#FFFFFF;">${esc(b.name)}</span>` : ''}`
+      : `<span style="font-family:var(--font-serif);font-weight:700;color:#FFFFFF;font-size:1.2rem;">${esc(b.name)} · <span style="font-family:var(--font-sans);font-size:0.75rem;color:#D9E5C3;">${esc(b.subtitle)}</span></span>`;
+
     workspace.innerHTML = `
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h3>Logo &amp; Brand Identity</h3>
-            <p>Upload a custom logo or leave blank to use the built-in green-and-white Rytm emblem.</p>
+            <h3>Main Logo &amp; Auto-Fit Sizing</h3>
+            <p>Upload any horizontal or square logo (PNG, SVG, JPG, WebP) — it scales proportionally and fits automatically across all pages.</p>
           </div>
         </div>
         <div class="field-grid">
+          <div class="field field--full">
+            <label>Main Header Logo Image</label>
+            ${imageUploaderHtml(b.logoUrl || '', 'data-path="brand.logoUrl"', true)}
+          </div>
+          <div class="field field--full">
+            <label>Optional White/Light Footer Logo (Leave blank to auto-frame Main Logo cleanly on the dark footer)</label>
+            ${imageUploaderHtml(b.footerLogoUrl || '', 'data-path="brand.footerLogoUrl"', true)}
+          </div>
           <div class="field">
-            <label>Brand Name</label>
+            <label>Auto-Fit Logo Height (<span id="logo-h-val">${logoH}px</span>)</label>
+            <div class="range-row">
+              <input type="range" min="30" max="68" step="2" id="brand-logo-height-range" value="${logoH}" />
+            </div>
+          </div>
+          <div class="field" style="justify-content:center;">
+            <label class="checkbox-row" style="margin-top:1.1rem;">
+              <input type="checkbox" id="brand-show-text-cb" ${showText ? 'checked' : ''} />
+              <span>Show "RYTM | Health Foundation" text beside uploaded logo</span>
+            </label>
+          </div>
+          <div class="field field--full">
+            <label>Live Auto-Fit Preview</label>
+            <div class="logo-preview-stage">
+              <div class="logo-preview-box logo-preview-box--light">
+                <span class="logo-preview-label">Header Bar Preview</span>
+                <div class="logo-preview-render">${headerPreview}</div>
+              </div>
+              <div class="logo-preview-box logo-preview-box--dark">
+                <span class="logo-preview-label">Footer Bar Preview</span>
+                <div class="logo-preview-render">${footerPreview}</div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Brand Name (Fallback &amp; Alt Text)</label>
             <input type="text" data-path="brand.name" value="${esc(b.name)}" />
           </div>
           <div class="field">
             <label>Foundation Subtitle</label>
             <input type="text" data-path="brand.subtitle" value="${esc(b.subtitle)}" />
-          </div>
-          <div class="field field--full">
-            <label>Custom Logo Image (Optional)</label>
-            ${imageUploaderHtml(b.logoUrl || '', 'data-path="brand.logoUrl"', true)}
           </div>
         </div>
       </div>
@@ -232,7 +295,7 @@
         <div class="panel-head">
           <div>
             <h3>Header &amp; Footer Navigation Links</h3>
-            <p>Edit, reorder, or add navigation links across the site.</p>
+            <p>Edit, reorder, or add navigation links across the site (/about, /research, /careers, #programmes, etc.).</p>
           </div>
           <button type="button" class="btn btn-secondary btn-sm" id="add-nav-btn">+ Add Link</button>
         </div>
@@ -254,7 +317,7 @@
                 <input type="text" data-path="brand.navLinks.${i}.label" value="${esc(nav.label)}" />
               </div>
               <div class="field">
-                <label>Anchor / URL</label>
+                <label>Page Route / Anchor URL</label>
                 <input type="text" data-path="brand.navLinks.${i}.href" value="${esc(nav.href)}" />
               </div>
             </div>
@@ -263,8 +326,20 @@
         .join('')}
       </div>`;
 
+    document.getElementById('brand-logo-height-range')?.addEventListener('input', (e) => {
+      state.brand.logoHeight = Number(e.target.value) || 48;
+      markDirty();
+      renderTab();
+    });
+
+    document.getElementById('brand-show-text-cb')?.addEventListener('change', (e) => {
+      state.brand.showTextWithLogo = Boolean(e.target.checked);
+      markDirty();
+      renderTab();
+    });
+
     document.getElementById('add-nav-btn')?.addEventListener('click', () => {
-      state.brand.navLinks.push({ label: 'New Link', href: '#about' });
+      state.brand.navLinks.push({ label: 'New Link', href: '/about' });
       markDirty();
       renderTab();
     });
@@ -327,6 +402,398 @@
       });
       markDirty();
       renderTab();
+    });
+  }
+
+  function ensureAboutPageState() {
+    if (!state.aboutPage) {
+      state.aboutPage = {
+        eyebrow: 'About Us',
+        title: 'Compassion, Dignity & Community Mental Health',
+        subtitle: 'Initiated by IQRAA International Hospital and Research Centre.',
+        storyEyebrow: 'Who We Are',
+        storyTitle: 'Rooted in Community, Guided by Clinical Excellence',
+        storyParagraph1: state.about?.description || '',
+        storyParagraph2: '',
+        storyImage: 'assets/community-outreach.jpg',
+        visionTitle: 'Our Vision',
+        visionText: '',
+        missionTitle: 'Our Mission',
+        missionText: '',
+        coreTeamEyebrow: 'Leadership & Governance',
+        coreTeamTitle: 'Core Team',
+        executiveDirector: {
+          badge: 'Executive Director',
+          name: 'Dr. P. C. Anwer',
+          role: 'Executive Director',
+          institution: 'IQRAA International Hospital & Research Centre · Rytm Health Foundation',
+          photo: 'assets/team-1.jpg',
+          quote: '',
+          bio: '',
+        },
+        panelEyebrow: 'Core & Advisory Panel',
+        panelTitle: 'Panel Members',
+        panelSubtitle: '',
+        panelMembers: [],
+      };
+    }
+    if (!state.aboutPage.executiveDirector) {
+      state.aboutPage.executiveDirector = {
+        badge: 'Executive Director',
+        name: 'Dr. P. C. Anwer',
+        role: 'Executive Director',
+        institution: '',
+        photo: 'assets/team-1.jpg',
+        quote: '',
+        bio: '',
+      };
+    }
+    if (!Array.isArray(state.aboutPage.panelMembers)) state.aboutPage.panelMembers = [];
+    return state.aboutPage;
+  }
+
+  function renderAboutPageTab() {
+    const a = ensureAboutPageState();
+    const ed = a.executiveDirector;
+
+    workspace.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>About Us Page Banner &amp; Story</h3>
+            <p>Controls the /about page introduction, narrative, Vision, and Mission.</p>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Banner Eyebrow</label>
+            <input type="text" data-path="aboutPage.eyebrow" value="${esc(a.eyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Banner Heading</label>
+            <input type="text" data-path="aboutPage.title" value="${esc(a.title)}" />
+          </div>
+          <div class="field field--full">
+            <label>Banner Subtitle</label>
+            <textarea rows="2" data-path="aboutPage.subtitle">${esc(a.subtitle)}</textarea>
+          </div>
+          <div class="field">
+            <label>Story Eyebrow</label>
+            <input type="text" data-path="aboutPage.storyEyebrow" value="${esc(a.storyEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Story Heading</label>
+            <input type="text" data-path="aboutPage.storyTitle" value="${esc(a.storyTitle)}" />
+          </div>
+          <div class="field field--full">
+            <label>Story Paragraph 1</label>
+            <textarea rows="3" data-path="aboutPage.storyParagraph1">${esc(a.storyParagraph1)}</textarea>
+          </div>
+          <div class="field field--full">
+            <label>Story Paragraph 2</label>
+            <textarea rows="3" data-path="aboutPage.storyParagraph2">${esc(a.storyParagraph2)}</textarea>
+          </div>
+          <div class="field field--full">
+            <label>About Feature Photograph</label>
+            ${imageUploaderHtml(a.storyImage || '', 'data-path="aboutPage.storyImage"')}
+          </div>
+          <div class="field">
+            <label>Vision Title</label>
+            <input type="text" data-path="aboutPage.visionTitle" value="${esc(a.visionTitle)}" />
+          </div>
+          <div class="field">
+            <label>Mission Title</label>
+            <input type="text" data-path="aboutPage.missionTitle" value="${esc(a.missionTitle)}" />
+          </div>
+          <div class="field">
+            <label>Vision Text</label>
+            <textarea rows="3" data-path="aboutPage.visionText">${esc(a.visionText)}</textarea>
+          </div>
+          <div class="field">
+            <label>Mission Text</label>
+            <textarea rows="3" data-path="aboutPage.missionText">${esc(a.missionText)}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Core Team — Executive Director Spotlight</h3>
+            <p>Featured prominently at the top of the Core Team section (Dr. P. C. Anwer).</p>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Core Team Eyebrow</label>
+            <input type="text" data-path="aboutPage.coreTeamEyebrow" value="${esc(a.coreTeamEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Core Team Heading</label>
+            <input type="text" data-path="aboutPage.coreTeamTitle" value="${esc(a.coreTeamTitle)}" />
+          </div>
+          <div class="field">
+            <label>Badge Label</label>
+            <input type="text" data-path="aboutPage.executiveDirector.badge" value="${esc(ed.badge)}" />
+          </div>
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" data-path="aboutPage.executiveDirector.name" value="${esc(ed.name)}" />
+          </div>
+          <div class="field">
+            <label>Role / Designation</label>
+            <input type="text" data-path="aboutPage.executiveDirector.role" value="${esc(ed.role)}" />
+          </div>
+          <div class="field">
+            <label>Institution / Affiliation</label>
+            <input type="text" data-path="aboutPage.executiveDirector.institution" value="${esc(ed.institution)}" />
+          </div>
+          <div class="field field--full">
+            <label>Leadership Quote (Optional)</label>
+            <textarea rows="2" data-path="aboutPage.executiveDirector.quote">${esc(ed.quote)}</textarea>
+          </div>
+          <div class="field field--full">
+            <label>Executive Director Biography</label>
+            <textarea rows="3" data-path="aboutPage.executiveDirector.bio">${esc(ed.bio)}</textarea>
+          </div>
+          <div class="field field--full">
+            <label>Executive Director Portrait Photo</label>
+            ${imageUploaderHtml(ed.photo || '', 'data-path="aboutPage.executiveDirector.photo"')}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Panel Members (${a.panelMembers.length})</h3>
+            <p>Add, edit, reorder, or remove Core &amp; Advisory Panel Members displayed below the Executive Director.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="add-panel-member-btn">+ Add Panel Member</button>
+        </div>
+        <div class="field-grid" style="margin-bottom:1.25rem;">
+          <div class="field">
+            <label>Panel Section Eyebrow</label>
+            <input type="text" data-path="aboutPage.panelEyebrow" value="${esc(a.panelEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Panel Section Heading</label>
+            <input type="text" data-path="aboutPage.panelTitle" value="${esc(a.panelTitle)}" />
+          </div>
+          <div class="field field--full">
+            <label>Panel Section Subtitle</label>
+            <input type="text" data-path="aboutPage.panelSubtitle" value="${esc(a.panelSubtitle)}" />
+          </div>
+        </div>
+        ${
+          a.panelMembers.length === 0
+            ? '<p style="color:#4B5563;font-size:0.88rem;">No panel members added yet. Click "+ Add Panel Member" to add one.</p>'
+            : a.panelMembers
+                .map(
+                  (m, i) => `
+          <div class="item-card">
+            <div class="item-card-head">
+              <span class="item-card-title">Panel Member ${i + 1}: ${esc(m.name)}</span>
+              <div class="item-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-move="aboutPage.panelMembers:${i}:-1">↑</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-move="aboutPage.panelMembers:${i}:1">↓</button>
+                <button type="button" class="btn btn-danger btn-sm" data-delete="aboutPage.panelMembers:${i}">Delete</button>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" data-path="aboutPage.panelMembers.${i}.name" value="${esc(m.name)}" />
+              </div>
+              <div class="field">
+                <label>Role / Position</label>
+                <input type="text" data-path="aboutPage.panelMembers.${i}.role" value="${esc(m.role || '')}" />
+              </div>
+              <div class="field field--full">
+                <label>Credentials / Affiliation</label>
+                <input type="text" data-path="aboutPage.panelMembers.${i}.credentials" value="${esc(m.credentials || '')}" placeholder="e.g. MD Psychiatry · Advisory Board" />
+              </div>
+              <div class="field field--full">
+                <label>Short Bio</label>
+                <textarea rows="2" data-path="aboutPage.panelMembers.${i}.bio">${esc(m.bio || '')}</textarea>
+              </div>
+              <div class="field field--full">
+                <label>Portrait Photo</label>
+                ${imageUploaderHtml(m.photo || '', `data-path="aboutPage.panelMembers.${i}.photo"`)}
+              </div>
+            </div>
+          </div>`
+                )
+                .join('')
+        }
+      </div>`;
+
+    document.getElementById('add-panel-member-btn')?.addEventListener('click', () => {
+      a.panelMembers.push({
+        id: `panel-${Date.now()}`,
+        name: 'New Panel Member',
+        role: 'Advisory Panel Member',
+        credentials: 'Rytm Health Foundation',
+        bio: 'Brief overview of clinical, academic, or community leadership.',
+        photo: 'assets/team-2.jpg',
+      });
+      markDirty();
+      renderTab();
+    });
+  }
+
+  function ensureResearchState() {
+    if (!state.research) {
+      state.research = {
+        eyebrow: 'Evidence & Learning',
+        title: 'Research & Publications',
+        subtitle: 'Evidence-based insights, scientific conference presentations, and field reports from Rytm Health Foundation.',
+        archiveEyebrow: 'Publications & Conferences',
+        archiveTitle: 'Scientific Output & Field Learning',
+        items: [],
+      };
+    }
+    if (!Array.isArray(state.research.items)) state.research.items = [];
+    return state.research;
+  }
+
+  function renderResearchTab() {
+    const r = ensureResearchState();
+    workspace.innerHTML = `
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Research &amp; Publications Page Header</h3>
+            <p>Controls the dedicated /research page banner and archive headings.</p>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Banner Eyebrow</label>
+            <input type="text" data-path="research.eyebrow" value="${esc(r.eyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Banner Title</label>
+            <input type="text" data-path="research.title" value="${esc(r.title)}" />
+          </div>
+          <div class="field field--full">
+            <label>Banner Subtitle</label>
+            <textarea rows="2" data-path="research.subtitle">${esc(r.subtitle)}</textarea>
+          </div>
+          <div class="field">
+            <label>Archive Eyebrow</label>
+            <input type="text" data-path="research.archiveEyebrow" value="${esc(r.archiveEyebrow)}" />
+          </div>
+          <div class="field">
+            <label>Archive Heading</label>
+            <input type="text" data-path="research.archiveTitle" value="${esc(r.archiveTitle)}" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Publications, Posters &amp; Reports (${r.items.length})</h3>
+            <p>Add journal articles, conference posters, field reports, DOI links, or upload full PDF papers.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="add-pub-btn">+ Add Publication</button>
+        </div>
+        ${
+          r.items.length === 0
+            ? '<p style="color:#4B5563;font-size:0.88rem;">No publications yet. Click "+ Add Publication" to publish your first entry.</p>'
+            : r.items
+                .map(
+                  (p, i) => `
+          <div class="item-card">
+            <div class="item-card-head">
+              <span class="item-card-title">
+                Publication ${i + 1}: ${esc(p.title)}
+                ${p.featured ? '<span class="badge-pill badge-pill--green" style="margin-left:0.5rem;">Featured</span>' : ''}
+              </span>
+              <div class="item-card-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-move="research.items:${i}:-1">↑</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-move="research.items:${i}:1">↓</button>
+                <button type="button" class="btn btn-danger btn-sm" data-delete="research.items:${i}">Delete</button>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field field--full">
+                <label>Publication / Paper Title</label>
+                <input type="text" data-path="research.items.${i}.title" value="${esc(p.title)}" />
+              </div>
+              <div class="field">
+                <label>Type / Category (e.g. Conference Poster, Journal Article, Field Report)</label>
+                <input type="text" data-path="research.items.${i}.type" value="${esc(p.type || '')}" />
+              </div>
+              <div class="field">
+                <label>Year</label>
+                <input type="text" data-path="research.items.${i}.year" value="${esc(p.year || '')}" placeholder="2025" />
+              </div>
+              <div class="field">
+                <label>Status Badge (e.g. Published, In Press)</label>
+                <input type="text" data-path="research.items.${i}.status" value="${esc(p.status || '')}" />
+              </div>
+              <div class="field" style="justify-content:center;">
+                <label class="checkbox-row" style="margin-top:1rem;">
+                  <input type="checkbox" data-featured-pub="${i}" ${p.featured ? 'checked' : ''} />
+                  <span>Highlight as Featured Research at top of /research</span>
+                </label>
+              </div>
+              <div class="field">
+                <label>Authors</label>
+                <input type="text" data-path="research.items.${i}.authors" value="${esc(p.authors || '')}" />
+              </div>
+              <div class="field">
+                <label>Journal / Conference Venue</label>
+                <input type="text" data-path="research.items.${i}.venue" value="${esc(p.venue || '')}" />
+              </div>
+              <div class="field field--full">
+                <label>Abstract / Summary</label>
+                <textarea rows="3" data-path="research.items.${i}.abstract">${esc(p.abstract || '')}</textarea>
+              </div>
+              <div class="field field--full">
+                <label>DOI or External Link URL</label>
+                <input type="url" data-path="research.items.${i}.doiUrl" value="${esc(p.doiUrl || '')}" placeholder="https://doi.org/..." />
+              </div>
+              <div class="field field--full">
+                <label>Optional Full Paper PDF Upload</label>
+                ${fileUploaderHtml(p.pdfUrl || '', `data-path="research.items.${i}.pdfUrl"`, 'application/pdf', 'Upload PDF', true)}
+              </div>
+            </div>
+          </div>`
+                )
+                .join('')
+        }
+      </div>`;
+
+    document.getElementById('add-pub-btn')?.addEventListener('click', () => {
+      r.items.unshift({
+        id: `pub-${Date.now()}`,
+        title: 'New Research Publication Title',
+        type: 'Journal Article',
+        year: String(new Date().getFullYear()),
+        status: 'Published',
+        featured: false,
+        authors: 'Rytm Research Team',
+        venue: 'Community Mental Health Journal / Conference',
+        abstract: 'Summarize the study objectives, methodology, and key findings.',
+        doiUrl: '',
+        pdfUrl: '',
+      });
+      markDirty();
+      renderTab();
+    });
+
+    workspace.querySelectorAll('[data-featured-pub]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const idx = Number(cb.dataset.featuredPub);
+        r.items.forEach((item, i) => {
+          item.featured = i === idx ? cb.checked : false;
+        });
+        markDirty();
+        renderTab();
+      });
     });
   }
 

@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Rytm Health Foundation — Research & Publications Editorial Styles
+   ========================================================================== */
+
+.research-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #16543D 0%, #0D3B26 65%, #092B1B 100%);
+  color: var(--white);
+  padding-block: clamp(4rem, 7vw, 5.75rem);
+}
+
+.research-banner-waves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.research-banner-waves svg {
+  width: 100%;
+  height: 100%;
+}
+
+.research-banner-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.research-banner-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+  margin-bottom: 0.9rem;
+}
+
+.research-banner-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.4vw, 3.55rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 1.15rem;
+}
+
+.research-banner-subtitle {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+/* Featured Publication Spotlight */
+.featured-pub-card {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #154F3A 0%, #0D3B26 100%);
+  color: var(--white);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  box-shadow: 0 24px 56px rgba(13, 59, 38, 0.2);
+  overflow: hidden;
+}
+
+.featured-pub-card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 229, 195, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.featured-pub-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.featured-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.featured-pill--highlight {
+  background-color: var(--hero-accent);
+  color: var(--forest-green);
+}
+
+.featured-pill--outline {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.featured-pub-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--white);
+  margin-bottom: 1rem;
+  max-width: 920px;
+}
+
+.featured-pub-meta {
+  font-size: 0.92rem;
+  color: var(--hero-accent);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.featured-pub-abstract {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 860px;
+  margin-bottom: 1.85rem;
+}
+
+.featured-pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.pub-btn--light {
+  background-color: var(--hero-accent);
+  color: var(--forest-green);
+}
+
+.pub-btn--light:hover {
+  background-color: var(--white);
+  transform: translateY(-1px);
+}
+
+.pub-btn--ghost-light {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.pub-btn--ghost-light:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.pub-btn--forest {
+  background-color: var(--forest-green);
+  color: var(--white);
+}
+
+.pub-btn--forest:hover {
+  background-color: var(--emerald-green);
+  transform: translateY(-1px);
+}
+
+.pub-btn--outline {
+  border: 1px solid rgba(13, 59, 38, 0.24);
+  color: var(--forest-green);
+  background-color: var(--white);
+}
+
+.pub-btn--outline:hover {
+  border-color: var(--emerald-green);
+  color: var(--emerald-green);
+}
+
+/* Archive Section */
+.archive-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.archive-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  color: var(--body-slate);
+}
+
+.archive-search-wrap svg {
+  position: absolute;
+  left: 0.95rem;
+  pointer-events: none;
+  color: var(--emerald-green);
+}
+
+.archive-search-wrap input {
+  width: 100%;
+  padding: 0.72rem 1rem 0.72rem 2.6rem;
+  border-radius: 999px;
+  border: 1px solid #CFDAD1;
+  background-color: var(--warm-cream);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--forest-green);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.archive-search-wrap input:focus {
+  outline: none;
+  background-color: var(--white);
+  border-color: var(--emerald-green);
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+}
+
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.25rem;
+}
+
+.pub-filter-pill {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest-green);
+  background-color: var(--soft-sage);
+  border: 1px solid rgba(13, 59, 38, 0.12);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pub-filter-pill:hover {
+  border-color: var(--emerald-green);
+  color: var(--emerald-green);
+}
+
+.pub-filter-pill.is-active {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+  color: var(--white);
+}
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--warm-cream);
+  border: 1px solid var(--border-card);
+  border-top: 3.5px solid var(--emerald-green);
+  border-radius: 16px;
+  padding: 1.85rem 1.85rem 1.65rem;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.pub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(13, 59, 38, 0.08);
+  background-color: var(--white);
+}
+
+.pub-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+}
+
+.pub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pub-badge--type {
+  background-color: rgba(154, 91, 60, 0.13);
+  color: var(--terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.pub-badge--year {
+  background-color: var(--forest-green);
+  color: var(--white);
+}
+
+.pub-badge--status {
+  background-color: #DCFCE7;
+  color: #166534;
+}
+
+.pub-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--forest-green);
+  margin-bottom: 0.65rem;
+}
+
+.pub-card-authors {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--emerald-green);
+  margin-bottom: 0.25rem;
+}
+
+.pub-card-venue {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--body-slate);
+  margin-bottom: 1rem;
+}
+
+.pub-card-abstract {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--body-slate);
+  flex: 1;
+  margin-bottom: 1.35rem;
+}
+
+.pub-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(13, 59, 38, 0.1);
+}
+
+.pub-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-radius: 16px;
+  border: 1px dashed rgba(13, 59, 38, 0.25);
+  background-color: var(--warm-cream);
+}
+
+.pub-empty h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--forest-green);
+  margin-bottom: 0.45rem;
+}
+
+@media (max-width: 900px) {
+  .pub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-search-wrap {
+    max-width: 100%;
+  }
+}

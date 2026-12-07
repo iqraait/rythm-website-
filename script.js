@@ -231,36 +231,13 @@
   }
 
   function renderAllContent(data) {
-    // 1. Brand & Navigation
+    // 1. Brand & Navigation (with auto-fit logo support)
     const brand = data.brand || FALLBACK_CONTENT.brand;
-    setTextByPath('[data-cms="brand.name"]', brand.name);
-    setTextByPath('[data-cms="brand.subtitleFlat"]', brand.subtitle);
-    const headerSub = document.querySelector('[data-cms="brand.subtitle"]');
-    if (headerSub) {
-      const words = String(brand.subtitle || 'Health Foundation').trim().split(/\s+/);
-      headerSub.innerHTML = words.length > 1
-        ? `${escapeHtml(words[0])}<br />${escapeHtml(words.slice(1).join(' '))}`
-        : escapeHtml(brand.subtitle);
-    }
-
-    if (brand.logoUrl) {
-      document.querySelectorAll('[data-cms-logo-slot], [data-cms-footer-logo-slot]').forEach((slot) => {
-        slot.innerHTML = `<img src="${escapeHtml(brand.logoUrl)}" alt="${escapeHtml(brand.name)} logo" />`;
-      });
-    }
-
-    const navLinks = Array.isArray(brand.navLinks) && brand.navLinks.length ? brand.navLinks : FALLBACK_CONTENT.brand.navLinks;
-    const navList = document.getElementById('cms-nav-list');
-    const footerLinks = document.getElementById('cms-footer-links');
-    if (navList) {
-      navList.innerHTML = navLinks
-        .map((n) => `<li><a href="${escapeHtml(safeHref(n.href))}" class="nav-link">${escapeHtml(n.label)}</a></li>`)
-        .join('');
-    }
-    if (footerLinks) {
-      footerLinks.innerHTML = navLinks
-        .map((n) => `<li><a href="${escapeHtml(safeHref(n.href))}">${escapeHtml(n.label)}</a></li>`)
-        .join('');
+    if (window.RytmCommon) {
+      window.RytmCommon.hydrateHeaderAndFooter({ brand, footer: data.footer || FALLBACK_CONTENT.footer }, { isSubpage: false, currentPath: '/' });
+    } else {
+      setTextByPath('[data-cms="brand.name"]', brand.name);
+      setTextByPath('[data-cms="brand.subtitleFlat"]', brand.subtitle);
     }
 
     // 2. Hero Slides

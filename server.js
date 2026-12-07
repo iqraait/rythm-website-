@@ -181,13 +181,14 @@ const MIME = {
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
 
-const ALLOWED_IMG_EXT = {
+const ALLOWED_UPLOAD_EXT = {
   'image/jpeg': '.jpg',
   'image/jpg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
   'image/svg+xml': '.svg',
   'image/gif': '.gif',
+  'application/pdf': '.pdf',
 };
 
 const ALLOWED_RESUME_EXT = new Set(['.pdf', '.doc', '.docx']);
@@ -321,9 +322,9 @@ const server = http.createServer(async (req, res) => {
       }
 
       const mimeType = match[1].toLowerCase();
-      const ext = ALLOWED_IMG_EXT[mimeType];
+      const ext = ALLOWED_UPLOAD_EXT[mimeType];
       if (!ext) {
-        return sendJson(res, 400, { error: `Unsupported image type: ${mimeType}` });
+        return sendJson(res, 400, { error: `Unsupported file type: ${mimeType}` });
       }
 
       const baseSlug =
@@ -643,6 +644,8 @@ const server = http.createServer(async (req, res) => {
   if (targetRel === '/' || targetRel === '') targetRel = '/index.html';
   if (targetRel === '/admin' || targetRel === '/admin/') targetRel = '/admin.html';
   if (targetRel === '/careers' || targetRel === '/careers/') targetRel = '/careers.html';
+  if (targetRel === '/about' || targetRel === '/about/') targetRel = '/about.html';
+  if (targetRel === '/research' || targetRel === '/research/') targetRel = '/research.html';
 
   // Block direct public access to private server, data, and applicant resume files
   if (

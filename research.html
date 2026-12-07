@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research &amp; Publications — Rytm Health Foundation</title>
+  <meta name="description" content="Explore scientific publications, conference presentations, field reports, and community mental health research from Rytm Health Foundation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/" class="brand-lockup" aria-label="Rytm Health Foundation Home">
+        <span class="brand-mark" data-cms-logo-slot>
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="38" height="38" rx="8" fill="#0D3B26" />
+            <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#D9E5C3" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name" data-cms="brand.name">RYTM</span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle" data-cms="brand.subtitle">Health<br />Foundation</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list" id="cms-nav-list">
+          <li><a href="/about" class="nav-link">About Us</a></li>
+          <li><a href="/#programmes" class="nav-link">Our Programmes</a></li>
+          <li><a href="/#team" class="nav-link">Team</a></li>
+          <li><a href="/research" class="nav-link is-active">Research &amp; Publications</a></li>
+          <li><a href="/#services" class="nav-link">Access to Support</a></li>
+          <li><a href="/careers" class="nav-link">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- EDITORIAL RESEARCH BANNER -->
+    <section class="research-banner">
+      <div class="research-banner-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-40 260 C 220 110, 440 120, 660 250 C 860 350, 1100 80, 1480 200 L 1480 340 L -40 340 Z" fill="rgba(255,255,255,0.045)" />
+          <path d="M0 155 C 280 55, 540 225, 860 95 C 1120 -5, 1300 145, 1460 75" stroke="rgba(217,229,195,0.14)" stroke-width="1.2" />
+        </svg>
+      </div>
+      <div class="container research-banner-inner">
+        <p class="research-banner-eyebrow" data-cms="research.eyebrow">Evidence &amp; Learning</p>
+        <h1 class="research-banner-title" data-cms="research.title">Research &amp; Publications</h1>
+        <p class="research-banner-subtitle" data-cms="research.subtitle">
+          Rythm regularly evaluates its community mental health services and contributes evidence-based insights, scientific conference presentations, and field reports to the wider mental health community.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1: FEATURED PUBLICATION SPOTLIGHT (Warm Cream #F8F6F0) -->
+    <section class="section section--cream featured-pub-section" id="featured-pub-section">
+      <div class="container">
+        <div id="featured-pub-container">
+          <!-- Hydrated from CMS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FILTERABLE PUBLICATIONS ARCHIVE (White #FFFFFF) -->
+    <section class="section section--white archive-section" id="publications-archive">
+      <div class="container">
+        <div class="archive-header reveal" data-reveal="fade-up">
+          <div>
+            <p class="eyebrow" data-cms="research.archiveEyebrow">Publications &amp; Conferences</p>
+            <h2 class="section-title" data-cms="research.archiveTitle">Scientific Output &amp; Field Learning</h2>
+          </div>
+
+          <div class="archive-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="pub-search" placeholder="Search title, author, or topic..." aria-label="Search publications" />
+          </div>
+        </div>
+
+        <div class="pub-filters reveal" data-reveal="fade-up" data-delay="60" id="pub-filters" role="tablist" aria-label="Filter publications by type">
+          <!-- Hydrated from CMS -->
+        </div>
+
+        <div class="pub-grid" id="pub-grid">
+          <!-- Hydrated from CMS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div class="footer-backdrop">
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand-col">
+            <a href="/" class="footer-brand-lockup" aria-label="Rytm Health Foundation">
+              <span class="brand-mark" data-cms-footer-logo-slot>
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="38" height="38" rx="8" fill="#FFFFFF" />
+                  <path d="M11 23.5C13.2 23.5 14.3 15.5 16.5 15.5C18.7 15.5 19.3 25 21.5 25C23.5 25 24.4 18.5 27 18.5" stroke="#0D3B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 10.5C22.4 10.5 25.5 12.2 26.8 14.8C23.7 15.2 21.2 14 19 10.5Z" fill="#166534" />
+                </svg>
+              </span>
+              <span class="footer-brand-text">
+                <span class="footer-brand-name" data-cms="brand.name">RYTM</span>
+                <span class="footer-brand-sub" data-cms="brand.subtitleFlat">Health Foundation</span>
+              </span>
+            </a>
+            <p class="footer-tagline" data-cms="footer.tagline"></p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links" id="cms-footer-links"></ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact Info</h3>
+            <ul class="footer-contact">
+              <li>
+                <span class="footer-contact-label">Phone</span>
+                <a href="tel:+914952379100" id="cms-footer-phone">+91 495 237 9100</a>
+              </li>
+              <li>
+                <span class="footer-contact-label">Email</span>
+                <a href="mailto:care@rytmhealth.org" id="cms-footer-email">care@rytmhealth.org</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Follow Us</h3>
+            <ul class="footer-socials" id="cms-footer-socials"></ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p data-cms="footer.copyrightLeft">&copy; 2026 Rytm Health Foundation. All rights reserved.</p>
+          <div class="footer-bottom-right">
+            <span data-cms="footer.copyrightRight">IQRAA International Hospital &amp; Research Centre</span>
+            <span class="footer-dot-sep" aria-hidden="true">·</span>
+            <a href="/admin" class="footer-admin-link">Admin Login</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="site-common.js"></script>
+  <script src="research.js"></script>
+</body>
+</html>

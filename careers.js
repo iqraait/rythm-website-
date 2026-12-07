@@ -78,77 +78,9 @@
   }
 
   function renderHeaderAndFooter(data) {
-    const brand = data.brand || {};
-    setTextByPath('[data-cms="brand.name"]', brand.name || 'RYTM');
-    setTextByPath('[data-cms="brand.subtitleFlat"]', brand.subtitle || 'Health Foundation');
-
-    const headerSub = document.querySelector('[data-cms="brand.subtitle"]');
-    if (headerSub && brand.subtitle) {
-      const words = String(brand.subtitle).trim().split(/\s+/);
-      headerSub.innerHTML =
-        words.length > 1
-          ? `${escapeHtml(words[0])}<br />${escapeHtml(words.slice(1).join(' '))}`
-          : escapeHtml(brand.subtitle);
-    }
-
-    if (brand.logoUrl) {
-      document.querySelectorAll('[data-cms-logo-slot], [data-cms-footer-logo-slot]').forEach((slot) => {
-        slot.innerHTML = `<img src="${escapeHtml(brand.logoUrl)}" alt="${escapeHtml(brand.name || 'Rytm')} logo" />`;
-      });
-    }
-
-    const navLinks = Array.isArray(brand.navLinks) && brand.navLinks.length ? brand.navLinks : [];
-    const navList = document.getElementById('cms-nav-list');
-    const footerLinks = document.getElementById('cms-footer-links');
-
-    if (navLinks.length && navList) {
-      navList.innerHTML = navLinks
-        .map((n) => {
-          const href = normalizeNavHref(n.href);
-          const isCurrent = href.replace(/\/+$/, '') === '/careers';
-          return `<li><a href="${escapeHtml(href)}" class="nav-link ${isCurrent ? 'is-active' : ''}">${escapeHtml(n.label)}</a></li>`;
-        })
-        .join('');
-    }
-
-    if (navLinks.length && footerLinks) {
-      footerLinks.innerHTML = navLinks
-        .map((n) => `<li><a href="${escapeHtml(normalizeNavHref(n.href))}">${escapeHtml(n.label)}</a></li>`)
-        .join('');
-    }
-
-    const footer = data.footer || {};
-    setTextByPath('[data-cms="footer.tagline"]', footer.tagline || '');
-    setTextByPath('[data-cms="footer.copyrightLeft"]', footer.copyrightLeft || '');
-    setTextByPath('[data-cms="footer.copyrightRight"]', footer.copyrightRight || '');
-
-    const phoneEl = document.getElementById('cms-footer-phone');
-    if (phoneEl && footer.phone) {
-      phoneEl.textContent = footer.phone;
-      phoneEl.href = `tel:${String(footer.phone).replace(/[^+\d]/g, '')}`;
-    }
-    const emailEl = document.getElementById('cms-footer-email');
-    if (emailEl && footer.email) {
-      emailEl.textContent = footer.email;
-      emailEl.href = `mailto:${footer.email}`;
-    }
-
-    const socialsEl = document.getElementById('cms-footer-socials');
-    const socials = footer.socials || [];
-    if (socialsEl) {
-      socialsEl.innerHTML = socials
-        .map((s) => {
-          const key = String(s.name || '').toLowerCase().trim();
-          const icon = SOCIAL_SVGS[key] || SOCIAL_SVGS.default;
-          return `
-            <li>
-              <a href="${escapeHtml(s.url || '#')}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)}">
-                ${icon}
-                <span>${escapeHtml(s.name)}</span>
-              </a>
-            </li>`;
-        })
-        .join('');
+    if (window.RytmCommon) {
+      window.RytmCommon.hydrateHeaderAndFooter(data, { isSubpage: true, currentPath: '/careers' });
+      return;
     }
   }
 

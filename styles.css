@@ -254,6 +254,7 @@ h1, h2, h3, p, figure {
   align-items: center;
   gap: 0.85rem;
   flex-shrink: 0;
+  max-width: 280px;
 }
 
 .brand-mark {
@@ -263,11 +264,46 @@ h1, h2, h3, p, figure {
   flex-shrink: 0;
 }
 
-.brand-mark img {
-  width: 40px;
-  height: 40px;
+.brand-mark img,
+.brand-logo-img {
+  height: var(--brand-logo-h, 48px);
+  width: auto;
+  max-width: 230px;
   object-fit: contain;
-  border-radius: 8px;
+  object-position: left center;
+  display: block;
+}
+
+.brand-lockup--custom-only .brand-wordmark,
+.brand-lockup--custom-only .brand-divider,
+.brand-lockup--custom-only .brand-subtitle {
+  display: none;
+}
+
+.footer-brand-lockup--custom-only .footer-brand-text {
+  display: none;
+}
+
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.96);
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+}
+
+.footer-logo-wrap--transparent {
+  background-color: transparent;
+  padding: 0;
+}
+
+.footer-logo-wrap img {
+  height: var(--brand-logo-h, 46px);
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-name {
